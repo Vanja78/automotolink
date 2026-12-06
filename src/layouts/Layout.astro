@@ -1,0 +1,227 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+	{ href: '/', label: 'Početna', accent: false },
+	{ href: '/garaza', label: '🛠️ Garaža', accent: false },
+	{ href: '/dijagnostika', label: '🔌 Dijagnostika', accent: false },
+	{ href: '/restauracija', label: '🎨 Restauracija', accent: false },
+	{ href: '/projekti', label: '💡 Projekti', accent: false },
+	{ href: '/delovi', label: '⚙️ Delovi', accent: true },
+	{ href: '/price', label: '📖 Priče & Putopisi', accent: false },
+];
+---
+
+<!doctype html>
+<html lang="sr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Automotolink — Mehanika, Dijagnostika, Restauracija i Putopisi</title>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+				background-color: #f1f5f9;
+				color: #0f172a;
+				display: flex;
+				flex-direction: column;
+				min-height: 100vh;
+			}
+			.site-header {
+				background-color: #ffffff;
+				border-bottom: 2px solid #0660f0;
+				position: sticky;
+				top: 0;
+				z-index: 100;
+			}
+			.header-inner {
+				max-width: 1140px;
+				margin: 0 auto;
+				padding: 0.85rem 1.2rem;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+			}
+			.brand {
+				text-decoration: none;
+				font-size: 1.45rem;
+				font-weight: 800;
+				letter-spacing: -0.5px;
+				color: #0660f0;
+				display: flex;
+				align-items: center;
+				gap: 0.35rem;
+			}
+			.brand span {
+				color: #ff0404;
+			}
+			.menu-toggle {
+				display: none;
+				background: #f8fafc;
+				border: 1px solid #cbd5e1;
+				color: #0f172a;
+				font-weight: bold;
+				padding: 0.45rem 0.8rem;
+				border-radius: 4px;
+				cursor: pointer;
+				font-size: 0.95rem;
+			}
+			.main-nav {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4rem;
+				align-items: center;
+			}
+			.nav-link {
+				text-decoration: none;
+				color: #334155;
+				font-weight: 600;
+				font-size: 0.92rem;
+				padding: 0.45rem 0.75rem;
+				border-radius: 5px;
+				transition: background 0.15s, color 0.15s;
+			}
+			.nav-link:hover {
+				background-color: #eff6ff;
+				color: #0660f0;
+			}
+			.nav-link.active {
+				background-color: #0660f0;
+				color: #ffffff;
+			}
+			.nav-link.accent {
+				color: #ff0404;
+			}
+			.nav-link.accent.active {
+				background-color: #ff0404;
+				color: #ffffff;
+			}
+			.main-container {
+				max-width: 1140px;
+				width: 100%;
+				margin: 0 auto;
+				padding: 2rem 1.2rem;
+				flex: 1;
+			}
+			.site-footer {
+				background-color: #ffffff;
+				border-top: 1px solid #cbd5e1;
+				margin-top: 3rem;
+				color: #475569;
+				font-size: 0.9rem;
+			}
+			.footer-inner {
+				max-width: 1140px;
+				margin: 0 auto;
+				padding: 2rem 1.2rem;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+				gap: 1.5rem;
+			}
+			.footer-bottom {
+				border-top: 1px solid #e2e8f0;
+				text-align: center;
+				padding: 1rem;
+				font-size: 0.82rem;
+				color: #64748b;
+			}
+			@media (max-width: 860px) {
+				.menu-toggle {
+					display: inline-block;
+				}
+				.main-nav {
+					display: none;
+					width: 100%;
+					flex-direction: column;
+					align-items: stretch;
+					padding-top: 0.5rem;
+					border-top: 1px solid #e2e8f0;
+				}
+				.main-nav.open {
+					display: flex;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="header-inner">
+				<a href="/" class="brand">
+					AUTOMOTO<span>LINK</span>
+				</a>
+
+				<button id="mobile-menu-btn" class="menu-toggle" type="button">☰ Meni</button>
+
+				<nav id="main-nav" class="main-nav">
+					{navLinks.map((link) => {
+						const isActive =
+							link.href === '/'
+								? currentPath === '/'
+								: currentPath.startsWith(link.href);
+						return (
+							<a
+								href={link.href}
+								class={`nav-link ${link.accent ? 'accent' : ''} ${isActive ? 'active' : ''}`}
+							>
+								{link.label}
+							</a>
+						);
+					})}
+				</nav>
+			</div>
+		</header>
+
+		<main class="main-container">
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="footer-inner">
+				<div>
+					<strong style="color: #0660f0; font-size: 1.1rem;">AUTOMOTO<span style="color: #ff0404;">LINK</span></strong>
+					<p style="margin: 0.5rem 0 0 0; line-height: 1.5;">
+						Praktična radionička baza znanja: auto-mehanika, dijagnostika, restauracija karoserije, ponuda ispitanih delova i drumski putopisi.
+					</p>
+				</div>
+
+				<div>
+					<strong style="color: #0f172a; display: block; margin-bottom: 0.5rem;">Brze prečice</strong>
+					<div style="display: flex; flex-direction: column; gap: 0.35rem;">
+						<a href="/garaza" style="color: #475569; text-decoration: none;">→ Kodovi grešaka i momenti pritezanja</a>
+						<a href="/dijagnostika" style="color: #475569; text-decoration: none;">→ OBD-II pinout i KKL adapteri</a>
+						<a href="/restauracija" style="color: #475569; text-decoration: none;">→ Kalkulator mešanja farbe i laka</a>
+						<a href="/delovi" style="color: #475569; text-decoration: none;">→ Ponuda polovnih delova</a>
+					</div>
+				</div>
+
+				<div>
+					<strong style="color: #0f172a; display: block; margin-bottom: 0.5rem;">Radionica &amp; Kontakt</strong>
+					<p style="margin: 0; line-height: 1.6;">
+						Lokacija: Požega, Srbija<br />
+						Portal: <strong>automotolink.com</strong><br />
+						Za predloge kvarova i upite za delove koristite forme na sajtu.
+					</p>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				© {new Date().getFullYear()} Automotolink.com — Sva prava zadržana.
+			</div>
+		</footer>
+
+		<script is:inline>
+			var menuBtn = document.getElementById('mobile-menu-btn');
+			var mainNav = document.getElementById('main-nav');
+			if (menuBtn && mainNav) {
+				menuBtn.onclick = function() {
+					mainNav.classList.toggle('open');
+				};
+			}
+		</script>
+	</body>
+</html>

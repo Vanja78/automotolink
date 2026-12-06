@@ -1,0 +1,448 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<h1 style="font-size: 2.2rem; color: #0660f0; margin-bottom: 0.5rem;">🛠️ Radionica i Dijagnostika</h1>
+		<p style="color: #334155;">Zapisnik radova, dijagnostika kvarova i tehničke beleške iz garaže.</p>
+	</div>
+
+	<!-- Sekcija 1: Tabela sa dijagnostikom -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0;">🔍 Dijagnostika i Kodovi Kvarova</h2>
+		<p style="color: #475569; font-size: 1rem;">Brzi podsetnik na česte greške i simptome:</p>
+
+		<div style="overflow-x: auto;">
+			<table style="width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem; color: #334155;">
+				<thead>
+					<tr style="border-bottom: 2px solid #0660f0; color: #0660f0;">
+						<th style="padding: 13px;">Kod / Simptom</th>
+						<th style="padding: 13px;">Sistem</th>
+						<th style="padding: 13px;">Mogući Uzrok</th>
+						<th style="padding: 13px;">Status</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style="border-bottom: 1px solid #cbd5e1;">
+						<td style="padding: 13px; font-weight: bold; color: #0f172a;">P0299</td>
+						<td style="padding: 13px;">Turbo / Pritisak</td>
+						<td style="padding: 13px;">Curenje na crevu interkulera ili MAP senzor</td>
+						<td style="padding: 13px; color: #10b981; font-weight: bold;">Rešeno</td>
+					</tr>
+					<tr>
+						<td style="padding: 13px; font-weight: bold; color: #0f172a;">P0300</td>
+						<td style="padding: 13px;">Paljenje / Ubrizgavanje</td>
+						<td style="padding: 13px;">Izostanak paljenja na više cilindara</td>
+						<td style="padding: 13px; color: #ff0404; font-weight: bold;">Hitno</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Sekcija 2: Mreža kartica za radioničke beleške -->
+	<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+		<div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+			<h3 style="color: #0660f0; margin-top: 0;">📋 Dnevnik popravki</h3>
+			<p style="color: #475569; line-height: 1.5;">Evidencija zamene ležajeva, servisa ulja i obrade glave motora sa tačnim momentima pritezanja.</p>
+		</div>
+
+		<div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+			<h3 style="color: #0660f0; margin-top: 0;">🔌 Dijagnostički Kablovi i Alati</h3>
+			<p style="color: #475569; line-height: 1.5;">Pregled interfejsa, softvera (MultiECUScan, Würth WOW!, Delphi) i pinout šema za konektore.</p>
+		</div>
+	</div>
+
+	<!-- Sekcija 3: Momenat Pritezanja i Specifikacije -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0;">🔧 Momenat Pritezanja i Specifikacije</h2>
+		<p style="color: #475569; font-size: 1rem;">Fabričke vrednosti stezanja i redosled za sklopove motora:</p>
+
+		<div style="overflow-x: auto;">
+			<table style="width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem; color: #334155;">
+				<thead>
+					<tr style="border-bottom: 2px solid #0660f0; color: #0660f0;">
+						<th style="padding: 13px;">Sklop / Deo</th>
+						<th style="padding: 13px;">Faza 1 (Nm)</th>
+						<th style="padding: 13px;">Faza 2 (Ugao)</th>
+						<th style="padding: 13px;">Napomena / Redosled</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style="border-bottom: 1px solid #cbd5e1;">
+						<td style="padding: 13px; font-weight: bold; color: #0f172a;">Leteći ležajevi radilice</td>
+						<td style="padding: 13px;">25 Nm</td>
+						<td style="padding: 13px;">+ 60°</td>
+						<td style="padding: 13px; color: #ff0404; font-weight: bold;">Obavezno novi vijci, nauljiti navoj</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #cbd5e1;">
+						<td style="padding: 13px; font-weight: bold; color: #0f172a;">Ležeći ležajevi (Glavni)</td>
+						<td style="padding: 13px;">50 Nm</td>
+						<td style="padding: 13px;">+ 45° + 15°</td>
+						<td style="padding: 13px; color: #334155;">Stezanje od sredine ka spolja</td>
+					</tr>
+					<tr>
+						<td style="padding: 13px; font-weight: bold; color: #0f172a;">Glava motora</td>
+						<td style="padding: 13px;">30 Nm</td>
+						<td style="padding: 13px;">+ 90° + 90°</td>
+						<td style="padding: 13px; color: #334155;">Unakrsno pritezanje u 4 prolaza</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Sekcija 4: Baza fluida i kapaciteta (ulja, menjač, antifriz) -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">🛢️ Baza Fluida i Kapaciteta (Motor, Menjač, Antifriz)</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Brza pretraga po modelu vozila, oznaci motora, viskoznosti ulja ili tipu antifriza:</p>
+
+		<input id="fluid-search" type="text" placeholder="Pretraži vozilo, motor ili specifikaciju (npr. Insignia, Lybra, Saab, 5W-30, Dexos2, G12)..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.65rem; border-radius: 4px; margin: 0.8rem 0 1rem 0;" />
+
+		<div style="overflow-x: auto;">
+			<table style="width: 100%; border-collapse: collapse; text-align: left; color: #334155; font-size: 0.9rem;">
+				<thead>
+					<tr style="border-bottom: 2px solid #0660f0; color: #0660f0;">
+						<th style="padding: 10px;">Vozilo / Motor</th>
+						<th style="padding: 10px;">Motorno ulje &amp; norma</th>
+						<th style="padding: 10px;">Količina (sa filterom)</th>
+						<th style="padding: 10px;">Menjačko ulje</th>
+						<th style="padding: 10px;">Antifriz &amp; sistem</th>
+					</tr>
+				</thead>
+				<tbody id="fluid-tbody">
+					<tr class="fluid-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 10px;"><strong>Opel Insignia 2.0 CDTI</strong><br><span style="font-size: 0.8rem; color: #64748b;">A20DTH / A20DTJ</span></td>
+						<td style="padding: 10px;"><strong>5W-30</strong> (GM Dexos2 / ACEA C3)</td>
+						<td style="padding: 10px;"><strong style="color: #ff0404;">4.5 L</strong></td>
+						<td style="padding: 10px;">75W-85 GL-4 (F40: ~2.2–2.4 L)</td>
+						<td style="padding: 10px;">G12+ / Dex-Cool crveni (~8.2 L)</td>
+					</tr>
+					<tr class="fluid-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 10px;"><strong>Lancia Lybra 2.0 20V</strong><br><span style="font-size: 0.8rem; color: #64748b;">182B7.000 (5 cil.)</span></td>
+						<td style="padding: 10px;"><strong>10W-40</strong> ili <strong>5W-40</strong> (ACEA A3/B4)</td>
+						<td style="padding: 10px;"><strong style="color: #ff0404;">5.0 L</strong></td>
+						<td style="padding: 10px;">75W-80 / 75W-85 GL-4+ (2.0 L)</td>
+						<td style="padding: 10px;">Paraflu UP crveni G12 (~7.2 L)</td>
+					</tr>
+					<tr class="fluid-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 10px;"><strong>Saab 9-3 2.2 TiD</strong><br><span style="font-size: 0.8rem; color: #64748b;">D223L (125 KS)</span></td>
+						<td style="padding: 10px;"><strong>5W-40</strong> ili <strong>5W-30</strong> (GM-LL-B-025)</td>
+						<td style="padding: 10px;"><strong style="color: #ff0404;">5.5 L</strong></td>
+						<td style="padding: 10px;">Saab MTF 0063 / 75W-85 (1.8 L)</td>
+						<td style="padding: 10px;">G12 crveni (~8.5 L)</td>
+					</tr>
+					<tr class="fluid-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 10px;"><strong>Fiat / Alfa 1.9 JTD / MJT</strong><br><span style="font-size: 0.8rem; color: #64748b;">8V i 16V</span></td>
+						<td style="padding: 10px;"><strong>5W-40</strong> (Fiat 9.55535-N2 / C3)</td>
+						<td style="padding: 10px;"><strong style="color: #ff0404;">4.4 – 4.7 L</strong></td>
+						<td style="padding: 10px;">Tutela Car Technyx 75W-85 (2.0 L)</td>
+						<td style="padding: 10px;">Paraflu UP crveni G12 (~6.8 L)</td>
+					</tr>
+					<tr class="fluid-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 10px;"><strong>VW / Audi 1.9 TDI PD</strong><br><span style="font-size: 0.8rem; color: #64748b;">AWX / AVF / BKC</span></td>
+						<td style="padding: 10px;"><strong>5W-40</strong> (VW 505.01 Pumpa-Dizna)</td>
+						<td style="padding: 10px;"><strong style="color: #ff0404;">3.8 – 4.3 L</strong></td>
+						<td style="padding: 10px;">75W-90 GL-4 (VW G 052 911, ~2.2 L)</td>
+						<td style="padding: 10px;">G12 / G12+ ljubičasti (~6.0 L)</td>
+					</tr>
+					<tr class="fluid-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 10px;"><strong>VW / Audi 2.0 TDI CR</strong><br><span style="font-size: 0.8rem; color: #64748b;">CFFB / CFGB / CBAB</span></td>
+						<td style="padding: 10px;"><strong>5W-30</strong> (VW 504.00 / 507.00 DPF)</td>
+						<td style="padding: 10px;"><strong style="color: #ff0404;">4.3 L</strong></td>
+						<td style="padding: 10px;">75W GL-4 (manuelni ~2.3 L / DSG 5.5 L)</td>
+						<td style="padding: 10px;">G12++ / G13 (~7.5 L)</td>
+					</tr>
+					<tr class="fluid-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 10px;"><strong>Renault / Dacia 1.5 dCi</strong><br><span style="font-size: 0.8rem; color: #64748b;">K9K (sa i bez DPF)</span></td>
+						<td style="padding: 10px;"><strong>5W-30</strong> (RN0720 za DPF) / <strong>5W-40</strong> (RN0710)</td>
+						<td style="padding: 10px;"><strong style="color: #ff0404;">4.5 L</strong></td>
+						<td style="padding: 10px;">Tranself NFJ / NFX 75W-80 (~2.4 L)</td>
+						<td style="padding: 10px;">Glaceol RX Type D žuto-zeleni (~6.0 L)</td>
+					</tr>
+					<tr class="fluid-row">
+						<td style="padding: 10px;"><strong>Peugeot / Citroën 2.0 HDi</strong><br><span style="font-size: 0.8rem; color: #64748b;">RHR / RHH (136–163 KS)</span></td>
+						<td style="padding: 10px;"><strong>5W-30</strong> (PSA B71 2290 / ACEA C2)</td>
+						<td style="padding: 10px;"><strong style="color: #ff0404;">5.25 L</strong></td>
+						<td style="padding: 10px;">Total Transmission Gear 8 75W-80 (1.9 L)</td>
+						<td style="padding: 10px;">PSA G33 plavo-zeleni (~7.5 L)</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<!-- Brzi unos novog vozila u bazu fluida -->
+		<div style="margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid #e2e8f0;">
+			<h3 style="color: #0f172a; margin: 0 0 0.7rem 0; font-size: 1.05rem;">➕ Dopiši novo vozilo u bazu fluida</h3>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.7rem;">
+				<input id="fl-car" type="text" placeholder="Vozilo (npr. Fiat Stilo 1.9 JTD)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+				<input id="fl-engine" type="text" placeholder="Oznaka motora (npr. 192A1.000)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+				<input id="fl-oil" type="text" placeholder="Motorno ulje (npr. 5W-40 C3)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+				<input id="fl-qty" type="text" placeholder="Količina (npr. 4.4 L)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+				<input id="fl-gear" type="text" placeholder="Menjačko ulje (npr. 75W-85 / 2.0 L)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+				<input id="fl-coolant" type="text" placeholder="Antifriz (npr. G12 crveni / 6.8 L)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+			</div>
+			<button id="add-fluid-btn" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.6rem 1.1rem; border-radius: 4px; cursor: pointer; margin-top: 0.8rem;">Dodaj u tabelu fluida</button>
+		</div>
+	</section>
+
+	<!-- Forma za Unos Nove Popravke -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">➕ Dodaj Novu Popravku u Dnevnik</h2>
+		
+		<div style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem;">
+			<input id="new-model" type="text" placeholder="Model vozila (npr. Audi A4 2.0 TDI)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<input id="new-symptom" type="text" placeholder="Simptom (npr. Zvuk pištanja pri ubrzanju)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<input id="new-cause" type="text" placeholder="Uzrok (npr. Naprslo crevo interkulera)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<textarea id="new-solution" placeholder="Rešenje i ugrađeni delovi..." style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; height: 60px;"></textarea>
+			
+			<button id="add-log-btn" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.7rem 1.2rem; border-radius: 4px; cursor: pointer; align-self: flex-start;">Sačuvaj u Dnevnik</button>
+		</div>
+	</section>
+
+	<!-- Javni Dnevnik Popravki sa Pretragom -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">📋 Javni Dnevnik Popravki i Rešenja</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Pretražite zabeležene kvarove i simptome iz radionice:</p>
+
+		<!-- Pretraga -->
+		<input id="search-log" type="text" placeholder="Unesite simptom ili model (npr. ležaj, P0299, Opel)..." style="width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; box-sizing: border-box; margin-bottom: 1.5rem;" />
+
+		<!-- Lista Zapisa -->
+		<div id="logs-container" style="display: flex; flex-direction: column; gap: 1rem;">
+			<div class="log-card" data-keywords="opel insignia ležaj radilice lupanje p0299" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 6px;">
+				<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+					<strong style="color: #0660f0;">Opel Insignia <span style="color: #ff0404;">2.0 CDTI</span></strong>
+					<span style="color: #10b981; font-size: 0.8rem; border: 1px solid #10b981; padding: 0.1rem 0.4rem; border-radius: 4px;">Rešeno</span>
+				</div>
+				<p style="color: #0f172a; margin: 0.3rem 0;"><strong>Simptom:</strong> Zvuk meljanja u donjem delu motora pri obrtajima i gubitak pritiska ulja.</p>
+				<p style="color: #475569; font-size: 0.9rem; margin: 0.3rem 0;"><strong>Uzrok:</strong> Pohabani leteći ležajevi radilice i stradala gumica uljne pumpe.</p>
+				<p style="color: #334155; font-size: 0.85rem; margin-top: 0.5rem; background: #f1f5f9; padding: 0.5rem; border-radius: 4px;"><strong>Rešenje:</strong> Zamena ležajeva (stezanje na 25 Nm + 60°), nova gumica pumpe i obrada radilice.</p>
+			</div>
+
+			<div class="log-card" data-keywords="lancia lybra plin paljenje p0300 trokiranje" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 6px;">
+				<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+					<strong style="color: #0660f0;">Lancia Lybra <span style="color: #ff0404;">2.0 LPG</span></strong>
+					<span style="color: #10b981; font-size: 0.8rem; border: 1px solid #10b981; padding: 0.1rem 0.4rem; border-radius: 4px;">Rešeno</span>
+				</div>
+				<p style="color: #0f172a; margin: 0.3rem 0;"><strong>Simptom:</strong> Trokiranje na leru pri prelasku na plin, pali se Check Engine (P0300).</p>
+				<p style="color: #475569; font-size: 0.9rem; margin: 0.3rem 0;"><strong>Uzrok:</strong> Zaprljane dizne LPG sistema i prevelik zazor na svećicama.</p>
+				<p style="color: #334155; font-size: 0.85rem; margin-top: 0.5rem; background: #f1f5f9; padding: 0.5rem; border-radius: 4px;"><strong>Rešenje:</strong> Ultrazvučno čišćenje plinskih dizni i podešavanje zazora svećica na 0.7 mm.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Kalkulator Cene Servisa i Brza Ponuda -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">🧮 Kalkulator Cene Servisa</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Brzi obračun delova, radnih sati i generisanje ponude za klijenta:</p>
+
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+			<div>
+				<label style="display: block; font-size: 0.85rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Vozilo / Opis posla</label>
+				<input id="calc-job" type="text" placeholder="npr. Veliki servis - Opel Insignia" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			</div>
+			<div>
+				<label style="display: block; font-size: 0.85rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Cena delova (RSD / EUR)</label>
+				<input id="calc-parts" type="number" placeholder="0" min="0" step="any" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			</div>
+			<div>
+				<label style="display: block; font-size: 0.85rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Broj radnih sati</label>
+				<input id="calc-hours" type="number" placeholder="0" min="0" step="0.5" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			</div>
+			<div>
+				<label style="display: block; font-size: 0.85rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Cena radnog sata</label>
+				<input id="calc-rate" type="number" value="2500" min="0" step="any" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			</div>
+		</div>
+
+		<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; padding: 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
+			<div>
+				<span style="color: #475569; font-size: 0.9rem;">Ruke ukupno: <strong id="labor-total" style="color: #0f172a;">0</strong></span>
+				<span style="margin: 0 10px; color: #cbd5e1;">|</span>
+				<span style="color: #475569; font-size: 1rem;">UKUPNO ZA NAPLATU: <strong id="grand-total" style="color: #ff0404; font-size: 1.25rem;">0</strong></span>
+			</div>
+			<button id="copy-quote-btn" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.6rem 1rem; border-radius: 4px; cursor: pointer;">📋 Kopiraj ponudu za klijenta</button>
+		</div>
+	</section>
+
+	<!-- Forma za Slanje Predloga Popravke od strane Čitalaca -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">💡 Pošaljite Vaše Iskustvo ili Kvar</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Imate rešen kvar ili specifičan simptom na vašem vozilu? Pošaljite nam detalje. Nakon provere, vaš unos će biti objavljen u javnom dnevniku.</p>
+		
+		<form id="suggestion-form" style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem;">
+			<input id="user-email" type="email" placeholder="Vaš E-mail ili kontakt (opciono)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<input id="suggest-model" type="text" placeholder="Model i motor (npr. Lancia Lybra 2.0 20V)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" required />
+			<input id="suggest-symptom" type="text" placeholder="Opis simptoma (npr. Zujanje u vožnji u 5. i 6. brzini)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" required />
+			<textarea id="suggest-solution" placeholder="Kako je problem rešen (zamenjeni delovi, radionica, cena)..." style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; height: 80px;" required></textarea>
+			
+			<button id="submit-suggest-btn" type="submit" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.7rem 1.2rem; border-radius: 4px; cursor: pointer; align-self: flex-start;">Pošaljite Predlog na Proveru</button>
+		</form>
+
+		<div id="form-response" style="margin-top: 1rem; padding: 0.8rem; border-radius: 4px; display: none;"></div>
+	</section>
+
+	<script is:inline>
+		// Pretraga baze fluida i kapaciteta
+		// Dodavanje novog vozila u bazu fluida
+		var addFluidBtn = document.getElementById('add-fluid-btn');
+		if (addFluidBtn) {
+			addFluidBtn.onclick = function() {
+				var car = document.getElementById('fl-car').value.trim();
+				var engine = document.getElementById('fl-engine').value.trim();
+				var oil = document.getElementById('fl-oil').value.trim();
+				var qty = document.getElementById('fl-qty').value.trim();
+				var gear = document.getElementById('fl-gear').value.trim() || '—';
+				var coolant = document.getElementById('fl-coolant').value.trim() || '—';
+
+				if (!car || !oil || !qty) {
+					alert('Unesite bar naziv vozila, specifikaciju motornog ulja i količinu!');
+					return;
+				}
+
+				var tbody = document.getElementById('fluid-tbody');
+				var tr = document.createElement('tr');
+				tr.className = 'fluid-row';
+				tr.style.borderBottom = '1px solid #e2e8f0';
+
+				var engineSub = engine ? '<br><span style="font-size: 0.8rem; color: #64748b;">' + engine + '</span>' : '';
+
+				tr.innerHTML =
+					'<td style="padding: 10px;"><strong>' + car + '</strong>' + engineSub + '</td>' +
+					'<td style="padding: 10px;"><strong>' + oil + '</strong></td>' +
+					'<td style="padding: 10px;"><strong style="color: #ff0404;">' + qty + '</strong></td>' +
+					'<td style="padding: 10px;">' + gear + '</td>' +
+					'<td style="padding: 10px;">' + coolant + '</td>';
+
+				tbody.insertBefore(tr, tbody.firstChild);
+
+				document.getElementById('fl-car').value = '';
+				document.getElementById('fl-engine').value = '';
+				document.getElementById('fl-oil').value = '';
+				document.getElementById('fl-qty').value = '';
+				document.getElementById('fl-gear').value = '';
+				document.getElementById('fl-coolant').value = '';
+			};
+		}
+		var fluidSearchInput = document.getElementById('fluid-search');
+		if (fluidSearchInput) {
+			fluidSearchInput.addEventListener('input', function(e) {
+				var query = e.target.value.toLowerCase();
+				var rows = document.querySelectorAll('.fluid-row');
+				rows.forEach(function(row) {
+					var text = row.textContent.toLowerCase();
+					row.style.display = text.includes(query) ? '' : 'none';
+				});
+			});
+		}
+
+		// Pretraga dnevnika
+		document.getElementById('search-log').addEventListener('input', function(e) {
+			var query = e.target.value.toLowerCase();
+			var cards = document.querySelectorAll('.log-card');
+			
+			cards.forEach(function(card) {
+				var keywords = card.getAttribute('data-keywords');
+				if (keywords.includes(query)) {
+					card.style.display = 'block';
+				} else {
+					card.style.display = 'none';
+				}
+			});
+		});
+
+		// Dodavanje nove popravke u dnevnik
+		document.getElementById('add-log-btn').onclick = function() {
+			var model = document.getElementById('new-model').value;
+			var symptom = document.getElementById('new-symptom').value;
+			var cause = document.getElementById('new-cause').value;
+			var solution = document.getElementById('new-solution').value;
+			var container = document.getElementById('logs-container');
+
+			if (model && symptom && cause && solution) {
+				var keywords = (model + ' ' + symptom + ' ' + cause + ' ' + solution).toLowerCase();
+				
+				var newCard = document.createElement('div');
+				newCard.className = 'log-card';
+				newCard.setAttribute('data-keywords', keywords);
+				newCard.style.cssText = 'background: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 6px;';
+				
+				newCard.innerHTML = 
+					'<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 0.5rem;">' +
+						'<strong style="color: #0660f0;">' + model + '</strong>' +
+						'<span style="color: #10b981; font-size: 0.8rem; border: 1px solid #10b981; padding: 0.1rem 0.4rem; border-radius: 4px;">Rešeno</span>' +
+					'</div>' +
+					'<p style="color: #0f172a; margin: 0.3rem 0;"><strong>Simptom:</strong> ' + symptom + '</p>' +
+					'<p style="color: #475569; font-size: 0.9rem; margin: 0.3rem 0;"><strong>Uzrok:</strong> ' + cause + '</p>' +
+					'<p style="color: #334155; font-size: 0.85rem; margin-top: 0.5rem; background: #f1f5f9; padding: 0.5rem; border-radius: 4px;"><strong>Rešenje:</strong> ' + solution + '</p>';
+
+				container.insertBefore(newCard, container.firstChild);
+
+				document.getElementById('new-model').value = '';
+				document.getElementById('new-symptom').value = '';
+				document.getElementById('new-cause').value = '';
+				document.getElementById('new-solution').value = '';
+			} else {
+				alert('Popunite sva polja pre dodavanja!');
+			}
+		};
+
+		// Kalkulator cene servisa
+		function calculateService() {
+			var parts = parseFloat(document.getElementById('calc-parts').value) || 0;
+			var hours = parseFloat(document.getElementById('calc-hours').value) || 0;
+			var rate = parseFloat(document.getElementById('calc-rate').value) || 0;
+
+			var labor = hours * rate;
+			var total = parts + labor;
+
+			document.getElementById('labor-total').textContent = labor.toLocaleString('sr-RS');
+			document.getElementById('grand-total').textContent = total.toLocaleString('sr-RS');
+		}
+
+		['calc-parts', 'calc-hours', 'calc-rate'].forEach(function(id) {
+			document.getElementById(id).addEventListener('input', calculateService);
+		});
+
+		document.getElementById('copy-quote-btn').onclick = function() {
+			var job = document.getElementById('calc-job').value || 'Servisna intervencija';
+			var parts = parseFloat(document.getElementById('calc-parts').value) || 0;
+			var hours = parseFloat(document.getElementById('calc-hours').value) || 0;
+			var rate = parseFloat(document.getElementById('calc-rate').value) || 0;
+			var labor = hours * rate;
+			var total = parts + labor;
+
+			var quoteText = 
+				'AUTOMOTOLINK - Predračun servisa\n' +
+				'Posao: ' + job + '\n' +
+				'Delovi: ' + parts.toLocaleString('sr-RS') + '\n' +
+				'Rad (' + hours + 'h): ' + labor.toLocaleString('sr-RS') + '\n' +
+				'-----------------------------\n' +
+				'UKUPNO: ' + total.toLocaleString('sr-RS');
+
+			navigator.clipboard.writeText(quoteText).then(function() {
+				var btn = document.getElementById('copy-quote-btn');
+				var oldText = btn.textContent;
+				btn.style.background = '#10b981';
+				btn.textContent = '✔ Kopirano u memoriju!';
+				setTimeout(function() {
+					btn.style.background = '#0660f0';
+					btn.textContent = oldText;
+				}, 2000);
+			});
+		};
+
+		// Rukovanje slanjem predloga popravke
+		document.getElementById('suggestion-form').onsubmit = function(e) {
+			e.preventDefault();
+			var responseBox = document.getElementById('form-response');
+			responseBox.style.display = 'block';
+			responseBox.style.background = '#dcfce7';
+			responseBox.style.color = '#166534';
+			responseBox.style.border = '1px solid #22c55e';
+			responseBox.innerHTML = '✔ Hvala vam! Vaš predlog je uspešno poslat. Nakon tehničke provere biće dodat u dnevnik.';
+			document.getElementById('suggestion-form').reset();
+		};
+	</script>
+</Layout>

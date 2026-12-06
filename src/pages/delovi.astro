@@ -1,0 +1,213 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<h1 style="font-size: 2.2rem; color: #0660f0; margin-bottom: 0.5rem;">⚙️ Ponuda i Prodaja Polovnih Delova</h1>
+		<p style="color: #334155;">Provereni, ispitani polovni i novi delovi iz radionice — pretraga po modelu vozila, nazivu ili kataloškom (OEM) broju.</p>
+	</div>
+
+	<!-- Pretraga i Filteri po kategoriji -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+		<input id="parts-search" type="text" placeholder="Pretraži po modelu, delu ili kataloškom broju (npr. Lancia Lybra, Insignia, pumpa, 55566009)..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.7rem; border-radius: 4px; margin-bottom: 1rem;" />
+
+		<div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+			<button class="part-cat-btn" data-cat="all" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Svi delovi</button>
+			<button class="part-cat-btn" data-cat="motor" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">🔧 Motor i menjač</button>
+			<button class="part-cat-btn" data-cat="elektronika" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">🔌 Elektronika i senzori</button>
+			<button class="part-cat-btn" data-cat="limarija" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">🚗 Limarija i svetla</button>
+			<button class="part-cat-btn" data-cat="trap" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">🛞 Trap i kočnice</button>
+		</div>
+	</section>
+
+	<!-- Mreža kartica sa delovima -->
+	<div id="parts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem;">
+
+		<div class="part-card" data-cat="elektronika" data-keywords="lancia lybra 2.0 20v protokomer bosch 0280218019 maf senzor" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+			<div>
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem;">
+					<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">Elektronika i senzori</span>
+					<span style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">Ispitano / Ispravno</span>
+				</div>
+				<h3 style="color: #0f172a; margin: 0 0 0.4rem 0;">Protokomer (MAF) — Lancia Lybra 2.0 20V</h3>
+				<p style="font-size: 0.8rem; color: #64748b; margin: 0 0 0.7rem 0;"><strong>OEM šifra:</strong> Bosch 0 280 218 019</p>
+				<p style="color: #475569; font-size: 0.9rem; line-height: 1.5;">Originalni Bosch protokomer skinut sa ispravnog motora, provereni parametri na dijagnostici (MultiECUScan).</p>
+			</div>
+			<div style="margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+				<strong style="color: #ff0404; font-size: 1.2rem;">35 EUR</strong>
+				<button class="copy-part-btn" data-info="Protokomer Lancia Lybra 2.0 20V (Bosch 0 280 218 019) - 35 EUR" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.45rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">📋 Kopiraj šifru</button>
+			</div>
+		</div>
+
+		<div class="part-card" data-cat="motor" data-keywords="opel insignia 2.0 cdti a20dth usisna grana klapne 55566258" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+			<div>
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem;">
+					<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">Motor i menjač</span>
+					<span style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">Polovno / Očišćeno</span>
+				</div>
+				<h3 style="color: #0f172a; margin: 0 0 0.4rem 0;">Usisna grana — Opel Insignia 2.0 CDTI</h3>
+				<p style="font-size: 0.8rem; color: #64748b; margin: 0 0 0.7rem 0;"><strong>OEM šifra:</strong> GM 55566258 (A20DTH)</p>
+				<p style="color: #475569; font-size: 0.9rem; line-height: 1.5;">Detaljno oprana od gareži, osovinice i ležišta klapni bez lufta, spremna za ugradnju.</p>
+			</div>
+			<div style="margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+				<strong style="color: #ff0404; font-size: 1.2rem;">60 EUR</strong>
+				<button class="copy-part-btn" data-info="Usisna grana Opel Insignia 2.0 CDTI (GM 55566258) - 60 EUR" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.45rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">📋 Kopiraj šifru</button>
+			</div>
+		</div>
+
+		<div class="part-card" data-cat="limarija" data-keywords="saab 9-3 2.2 tid 2003 far levi prednji branik" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+			<div>
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem;">
+					<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">Limarija i svetla</span>
+					<span style="background: #e0e7ff; color: #1e40af; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">Original / Očuvano</span>
+				</div>
+				<h3 style="color: #0f172a; margin: 0 0 0.4rem 0;">Prednji levi far — Saab 9-3 (2003–2007)</h3>
+				<p style="font-size: 0.8rem; color: #64748b; margin: 0 0 0.7rem 0;"><strong>OEM šifra:</strong> Saab 12799141 (H7/H7)</p>
+				<p style="color: #475569; font-size: 0.9rem; line-height: 1.5;">Svi nosači celi, ispravan motorić za nivelaciju visine snopa, sočivo i staklo bez oštećenja.</p>
+			</div>
+			<div style="margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+				<strong style="color: #ff0404; font-size: 1.2rem;">50 EUR</strong>
+				<button class="copy-part-btn" data-info="Prednji levi far Saab 9-3 (OEM 12799141) - 50 EUR" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.45rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">📋 Kopiraj šifru</button>
+			</div>
+		</div>
+
+	</div>
+
+	<!-- Forma za Dodavanje Novog Dela u Ponudu -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">➕ Dodaj Deo u Ponudu</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Brzi unos novog dela sa kataloškim brojem i cenom:</p>
+
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; margin-top: 1rem;">
+			<input id="part-name" type="text" placeholder="Naziv dela i vozilo (npr. Alternator 120A - Opel)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<input id="part-oem" type="text" placeholder="Kataloški / OEM broj" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<select id="part-cat" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;">
+				<option value="motor">🔧 Motor i menjač</option>
+				<option value="elektronika">🔌 Elektronika i senzori</option>
+				<option value="limarija">🚗 Limarija i svetla</option>
+				<option value="trap">🛞 Trap i kočnice</option>
+			</select>
+			<input id="part-price" type="text" placeholder="Cena (npr. 45 EUR ili 5.000 RSD)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+		</div>
+		<textarea id="part-desc" placeholder="Stanje dela, napomena o ispravnosti i kompatibilnosti..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; height: 65px; margin-top: 0.8rem;"></textarea>
+
+		<button id="add-part-btn" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.7rem 1.2rem; border-radius: 4px; cursor: pointer; margin-top: 0.8rem;">Objavi deo na listu</button>
+	</section>
+
+	<script is:inline>
+		var currentCat = 'all';
+
+		function filterParts() {
+			var query = document.getElementById('parts-search').value.toLowerCase();
+			var cards = document.querySelectorAll('.part-card');
+
+			cards.forEach(function(card) {
+				var cat = card.getAttribute('data-cat');
+				var keywords = card.getAttribute('data-keywords');
+				var matchesCat = (currentCat === 'all' || cat === currentCat);
+				var matchesSearch = keywords.includes(query);
+
+				if (matchesCat && matchesSearch) {
+					card.style.display = 'flex';
+				} else {
+					card.style.display = 'none';
+				}
+			});
+		}
+
+		// Pretraga po tekstu
+		document.getElementById('parts-search').addEventListener('input', filterParts);
+
+		// Filter dugmad po kategoriji
+		var catBtns = document.querySelectorAll('.part-cat-btn');
+		catBtns.forEach(function(btn) {
+			btn.onclick = function() {
+				catBtns.forEach(function(b) {
+					b.style.background = '#ffffff';
+					b.style.color = '#334155';
+					b.style.border = '1px solid #cbd5e1';
+				});
+				btn.style.background = '#0660f0';
+				btn.style.color = '#ffffff';
+				btn.style.border = 'none';
+
+				currentCat = btn.getAttribute('data-cat');
+				filterParts();
+			};
+		});
+
+		// Kopiranje šifre i naziva dela
+		function attachCopyEvents() {
+			document.querySelectorAll('.copy-part-btn').forEach(function(btn) {
+				btn.onclick = function() {
+					var info = btn.getAttribute('data-info');
+					navigator.clipboard.writeText(info).then(function() {
+						var oldText = btn.textContent;
+						btn.style.background = '#10b981';
+						btn.textContent = '✔ Kopirano!';
+						setTimeout(function() {
+							btn.style.background = '#0660f0';
+							btn.textContent = oldText;
+						}, 1800);
+					});
+				};
+			});
+		}
+		attachCopyEvents();
+
+		// Dodavanje novog dela u ponudu
+		document.getElementById('add-part-btn').onclick = function() {
+			var name = document.getElementById('part-name').value;
+			var oem = document.getElementById('part-oem').value || 'Nije navedena';
+			var cat = document.getElementById('part-cat').value;
+			var price = document.getElementById('part-price').value || 'Po dogovoru';
+			var desc = document.getElementById('part-desc').value;
+
+			if (!name || !desc) {
+				alert('Unesite naziv dela i opis stanja!');
+				return;
+			}
+
+			var catLabels = {
+				motor: 'Motor i menjač',
+				elektronika: 'Elektronika i senzori',
+				limarija: 'Limarija i svetla',
+				trap: 'Trap i kočnice'
+			};
+
+			var keywords = (name + ' ' + oem + ' ' + desc).toLowerCase();
+			var infoStr = name + ' (OEM: ' + oem + ') - ' + price;
+
+			var card = document.createElement('div');
+			card.className = 'part-card';
+			card.setAttribute('data-cat', cat);
+			card.setAttribute('data-keywords', keywords);
+			card.style.cssText = 'background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;';
+
+			card.innerHTML =
+				'<div>' +
+					'<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem;">' +
+						'<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">' + catLabels[cat] + '</span>' +
+						'<span style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">Novo u ponudi</span>' +
+					'</div>' +
+					'<h3 style="color: #0f172a; margin: 0 0 0.4rem 0;">' + name + '</h3>' +
+					'<p style="font-size: 0.8rem; color: #64748b; margin: 0 0 0.7rem 0;"><strong>OEM šifra:</strong> ' + oem + '</p>' +
+					'<p style="color: #475569; font-size: 0.9rem; line-height: 1.5;">' + desc + '</p>' +
+				'</div>' +
+				'<div style="margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">' +
+					'<strong style="color: #ff0404; font-size: 1.2rem;">' + price + '</strong>' +
+					'<button class="copy-part-btn" data-info="' + infoStr + '" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.45rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">📋 Kopiraj šifru</button>' +
+				'</div>';
+
+			var grid = document.getElementById('parts-grid');
+			grid.insertBefore(card, grid.firstChild);
+			attachCopyEvents();
+
+			document.getElementById('part-name').value = '';
+			document.getElementById('part-oem').value = '';
+			document.getElementById('part-price').value = '';
+			document.getElementById('part-desc').value = '';
+		};
+	</script>
+</Layout>

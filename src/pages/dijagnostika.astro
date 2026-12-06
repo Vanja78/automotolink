@@ -1,0 +1,200 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<h1 style="font-size: 2.2rem; color: #0660f0; margin-bottom: 0.5rem;">🔌 Dijagnostika, OBD-II Pinout i Interfejsi</h1>
+		<p style="color: #334155;">Raspored pinova na 16-pinskom OBD-II konektoru, položaji KKL prekidača, obojeni adapteri i podešavanje COM portova.</p>
+	</div>
+
+	<!-- Sekcija 1: Brzi selektor za KKL prekidač i adaptere -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">🎛️ Selektor KKL Prekidača i Adaptera (MultiECUScan / Fiat / Lancia / Alfa)</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Izaberite sistem kojem pristupate da biste videli tačan položaj 4-položajnog KKL prekidača i odgovarajući adapter:</p>
+
+		<div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem;">
+			<button class="ecu-select-btn" data-pin="Pin 7 (K-Line)" data-switch="Položaj 1 — Pin 7" data-adapter="Direktno bez adaptera" data-note="Pristup motornom računaru (ECU) i automatskom menjaču." type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.6rem 1rem; border-radius: 4px; cursor: pointer;">🔧 Motor (ECU)</button>
+			<button class="ecu-select-btn" data-pin="Pin 1 / Pin 9" data-switch="Položaj 2 — Pin 1/9" data-adapter="Zeleni adapter (Adapter 1)" data-note="Pristup ABS centrali, ESP sistemu i električnom servu volana." type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.6rem 1rem; border-radius: 4px; cursor: pointer;">🛑 ABS / Servo</button>
+			<button class="ecu-select-btn" data-pin="Pin 3" data-switch="Položaj 3 — Pin 3" data-adapter="Crveni adapter (Adapter 2)" data-note="Pristup Airbag centrali (vazdušni jastuci i zatezači pojaseva)." type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.6rem 1rem; border-radius: 4px; cursor: pointer;">🎈 Airbag</button>
+			<button class="ecu-select-btn" data-pin="Pin 12 / Pin 13" data-switch="Položaj 4 — Pin 12/13" data-adapter="Ljubičasti / Žuti adapter (A3)" data-note="Pristup automatskoj klimi, xenon farovima i CAN/Body kompjuteru." type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.6rem 1rem; border-radius: 4px; cursor: pointer;">❄️ Klima / Body (CAN)</button>
+		</div>
+
+		<div id="ecu-result-box" style="margin-top: 1.2rem; padding: 1.2rem; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px;">
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+				<div>
+					<span style="font-size: 0.8rem; color: #64748b; display: block;">Položaj KKL prekidača:</span>
+					<strong id="res-switch" style="color: #0660f0; font-size: 1.05rem;">Položaj 1 — Pin 7</strong>
+				</div>
+				<div>
+					<span style="font-size: 0.8rem; color: #64748b; display: block;">Obojeni adapter:</span>
+					<strong id="res-adapter" style="color: #ff0404; font-size: 1.05rem;">Direktno bez adaptera</strong>
+				</div>
+				<div>
+					<span style="font-size: 0.8rem; color: #64748b; display: block;">Aktivni OBD pin:</span>
+					<strong id="res-pin" style="color: #0f172a; font-size: 1.05rem;">Pin 7 (K-Line)</strong>
+				</div>
+			</div>
+			<p id="res-note" style="color: #334155; font-size: 0.9rem; margin: 0.8rem 0 0 0; padding-top: 0.8rem; border-top: 1px solid #e2e8f0;">Pristup motornom računaru (ECU) i automatskom menjaču.</p>
+		</div>
+	</section>
+
+	<!-- Sekcija 2: Kompletna OBD-II 16-pinska Pinout Tabela -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">📊 Standardni OBD-II (J1962) 16-Pinski Raspored</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Gornji red: Pinovi 1–8 | Donji red: Pinovi 9–16 (pretraga po broju pina ili protokolu):</p>
+
+		<input id="pin-search" type="text" placeholder="Pretraži pinout (npr. Pin 7, CAN, masa, napajanje, K-Line, ABS)..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; margin: 0.8rem 0 1rem 0;" />
+
+		<div style="overflow-x: auto;">
+			<table style="width: 100%; border-collapse: collapse; text-align: left; color: #334155;">
+				<thead>
+					<tr style="border-bottom: 2px solid #0660f0; color: #0660f0;">
+						<th style="padding: 11px;">Pin</th>
+						<th style="padding: 11px;">Oznaka / Protokol</th>
+						<th style="padding: 11px;">Namena u dijagnostici</th>
+					</tr>
+				</thead>
+				<tbody id="pinout-tbody">
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0660f0;">Pin 1</td>
+						<td style="padding: 11px; font-weight: bold;">Proizvođački (ABS / Klima)</td>
+						<td style="padding: 11px;">Fiat/Alfa/Lancia ABS, Opel dodatni moduli (Zeleni adapter)</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0f172a;">Pin 2</td>
+						<td style="padding: 11px;">SAE J1850 Bus+</td>
+						<td style="padding: 11px;">Stariji GM / američki protokoli</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #ff0404;">Pin 3</td>
+						<td style="padding: 11px; font-weight: bold;">Proizvođački (Airbag)</td>
+						<td style="padding: 11px;">Centrala vazdušnih jastuka na Fiat/Lancia grupaciji (Crveni adapter)</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0f172a;">Pin 4</td>
+						<td style="padding: 11px; font-weight: bold;">Chassis Ground (Masa)</td>
+						<td style="padding: 11px;">Masa šasije vozila</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0f172a;">Pin 5</td>
+						<td style="padding: 11px; font-weight: bold;">Signal Ground (Signalna masa)</td>
+						<td style="padding: 11px;">Referentna masa za komunikacione linije (često spojena sa Pin 4)</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0660f0;">Pin 6</td>
+						<td style="padding: 11px; font-weight: bold;">CAN High (ISO 15765-4)</td>
+						<td style="padding: 11px;">Brza CAN magistrala (otpor između Pin 6 i Pin 14 mora biti ~60 Ω)</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
+						<td style="padding: 11px; font-weight: bold; color: #0660f0;">Pin 7</td>
+						<td style="padding: 11px; font-weight: bold;">ISO 9141-2 / KWP2000 K-Line</td>
+						<td style="padding: 11px;">Glavna K-linija za dijagnostiku motora (VAG, Fiat, Opel, PSA)</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0f172a;">Pin 8</td>
+						<td style="padding: 11px;">Proizvođački (Kontakt / K-Line 2)</td>
+						<td style="padding: 11px;">Detekcija kontakta (BMW/VAG) ili dodatna K-linija</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0660f0;">Pin 9</td>
+						<td style="padding: 11px;">Proizvođački (Servo / ABS)</td>
+						<td style="padding: 11px;">Električni servo volana i ABS (Zeleni adapter / Položaj 2)</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0f172a;">Pin 10</td>
+						<td style="padding: 11px;">SAE J1850 Bus-</td>
+						<td style="padding: 11px;">Stariji Ford / GM protokoli</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0f172a;">Pin 11</td>
+						<td style="padding: 11px;">Proizvođački (Menjač / Sat)</td>
+						<td style="padding: 11px;">Instrument tabla ili automatik na starijim modelima</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0660f0;">Pin 12 & 13</td>
+						<td style="padding: 11px; font-weight: bold;">Proizvođački (Klima / Xenon / Body)</td>
+						<td style="padding: 11px;">Automatska klima i nivelacija farova (Položaj 4 na KKL prekidaču)</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0660f0;">Pin 14</td>
+						<td style="padding: 11px; font-weight: bold;">CAN Low (ISO 15765-4)</td>
+						<td style="padding: 11px;">Niska CAN linija (napon u mirovanju ~2.3V – 2.5V)</td>
+					</tr>
+					<tr class="pin-row" style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 11px; font-weight: bold; color: #0f172a;">Pin 15</td>
+						<td style="padding: 11px;">ISO 9141-2 L-Line</td>
+						<td style="padding: 11px;">Linija za buđenje starijih motornih računara</td>
+					</tr>
+					<tr class="pin-row">
+						<td style="padding: 11px; font-weight: bold; color: #ff0404;">Pin 16</td>
+						<td style="padding: 11px; font-weight: bold;">Battery Voltage (+12V / +24V)</td>
+						<td style="padding: 11px;">Stalno napajanje sa akumulatora (obavezno proveriti osigurač ako interfejs ne svetli)</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Sekcija 3: Podešavanje interfejsa i COM portova -->
+	<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem;">
+		<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+			<h3 style="color: #0660f0; margin-top: 0;">⚙️ VAG-COM KKL (FT232RL) Podešavanje</h3>
+			<ul style="color: #334155; font-size: 0.9rem; line-height: 1.6; padding-left: 1.2rem; margin: 0;">
+				<li>U <strong>Device Manager</strong>-u dodeliti <strong>COM1 – COM4</strong>.</li>
+				<li>U <em>Port Settings → Advanced</em> smanjiti <strong>Latency Timer sa 16 ms na 1 ms</strong> (obavezno za stabilnu vezu u MultiECUScan-u).</li>
+				<li>Koristiti originalni FTDI čip (FT232RL) za pouzdan rad na starijim K-Line centralama.</li>
+			</ul>
+		</div>
+
+		<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+			<h3 style="color: #0660f0; margin-top: 0;">💻 Delphi DS150E & Würth WOW!</h3>
+			<ul style="color: #334155; font-size: 0.9rem; line-height: 1.6; padding-left: 1.2rem; margin: 0;">
+				<li>Žičana USB veza eliminiše prekide tokom kodiranja dizni i regeneracije DPF-a.</li>
+				<li>Verzija firmvera u interfejsu mora da odgovara bazi instaliranog softvera (Autocom / WOW 5.00.8 / 5.00.12).</li>
+				<li>Pre kačenja na vozilo uvek prvo uključiti USB u laptop, pa tek onda OBD u vozilo.</li>
+			</ul>
+		</div>
+
+		<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+			<h3 style="color: #ff0404; margin-top: 0;">⚡ Brza Provera Pre Dijagnostike</h3>
+			<ul style="color: #334155; font-size: 0.9rem; line-height: 1.6; padding-left: 1.2rem; margin: 0;">
+				<li>Napon na <strong>Pin 16</strong> i masi <strong>Pin 4/5</strong> mora biti iznad <strong>12.2V</strong>.</li>
+				<li>Ako dijagnostika ne vidi nijedan modul, proveriti osigurač upaljača / OBD utičnice u kabini.</li>
+				<li>Kod ugrađenog aftermarket radija proveriti da K-Line (Pin 7) nije kratko spojen na +12V.</li>
+			</ul>
+		</div>
+	</div>
+
+	<script is:inline>
+		// Selektor modula za KKL prekidač i adaptere
+		var ecuBtns = document.querySelectorAll('.ecu-select-btn');
+		ecuBtns.forEach(function(btn) {
+			btn.onclick = function() {
+				ecuBtns.forEach(function(b) {
+					b.style.background = '#ffffff';
+					b.style.color = '#334155';
+					b.style.border = '1px solid #cbd5e1';
+				});
+				btn.style.background = '#0660f0';
+				btn.style.color = '#ffffff';
+				btn.style.border = 'none';
+
+				document.getElementById('res-switch').textContent = btn.getAttribute('data-switch');
+				document.getElementById('res-adapter').textContent = btn.getAttribute('data-adapter');
+				document.getElementById('res-pin').textContent = btn.getAttribute('data-pin');
+				document.getElementById('res-note').textContent = btn.getAttribute('data-note');
+			};
+		});
+
+		// Pretraga OBD-II pinout tabele
+		document.getElementById('pin-search').addEventListener('input', function(e) {
+			var query = e.target.value.toLowerCase();
+			var rows = document.querySelectorAll('.pin-row');
+			rows.forEach(function(row) {
+				var text = row.textContent.toLowerCase();
+				row.style.display = text.includes(query) ? '' : 'none';
+			});
+		});
+	</script>
+</Layout>

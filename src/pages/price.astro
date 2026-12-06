@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<h1 style="font-size: 2.2rem; color: #0660f0; margin-bottom: 0.5rem;">📖 Priče iz Radionice i Putopisi</h1>
+		<p style="color: #334155;">Iskustva sa kanala, neobični kvarovi iz prakse, moto beleške i priče sa međunarodnih drumova.</p>
+	</div>
+
+	<!-- Filter po rubrici -->
+	<div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.8rem;">
+		<button class="story-filter-btn" data-cat="all" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.55rem 1rem; border-radius: 4px; cursor: pointer;">Sve priče</button>
+		<button class="story-filter-btn" data-cat="radionica" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.55rem 1rem; border-radius: 4px; cursor: pointer;">🔧 Priče iz radionice</button>
+		<button class="story-filter-btn" data-cat="putopisi" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.55rem 1rem; border-radius: 4px; cursor: pointer;">🚛 Putopisi i drumovi</button>
+		<button class="story-filter-btn" data-cat="moto" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.55rem 1rem; border-radius: 4px; cursor: pointer;">🏍️ Moto i tehnika</button>
+	</div>
+
+	<!-- Lista priča i putopisa -->
+	<div id="stories-container" style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+		<!-- Priča 1: Radionica -->
+		<article class="story-card" data-cat="radionica" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+			<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+				<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">🔧 Priče iz radionice</span>
+				<span style="font-size: 0.8rem; color: #64748b;">Lokacija: Radionica Požega • Opel Insignia 2.0 CDTI</span>
+			</div>
+			<h2 style="color: #0f172a; margin: 0 0 0.6rem 0; font-size: 1.35rem;">Zašto jedna gumica od par evra može da uništi ceo motor</h2>
+			<p style="color: #475569; line-height: 1.6; margin: 0;">Poznata boljka na 2.0 dizel motorima — otvrdnula gumica na usisnoj cevi uljne pumpe vuče falš vazduh pri hladnom startu, obara pritisak ulja i stradaju leteći ležajevi na radilici...</p>
+			
+			<div class="story-full" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; color: #334155; line-height: 1.7;">
+				<p style="margin-top: 0;">Kada se na tabli pojavi poruka o niskom pritisku ulja na par sekundi odmah posle prvog jutarnjeg paljenja, mnogi vozači to ignorišu jer se upozorenje brzo ugasi. Međutim, u karteru se već dešava suvo trenje na ležajevima radilice.</p>
+				<p style="margin-bottom: 0;">Prilikom rasklapanja obavezno se mikrometrom mere rukavci radilice, proverava se ovalnost i ugrađuju isključivo novi vijci klipnjača uz stezanje na 25 Nm + 60°. Preventivna zamena gumice uljne pumpe na vreme košta višestruko manje od generalne motora.</p>
+			</div>
+
+			<button class="toggle-story-btn" type="button" style="margin-top: 1rem; background: #f8fafc; color: #0660f0; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.45rem 0.9rem; border-radius: 4px; cursor: pointer;">Pročitaj celu priču ↓</button>
+		</article>
+
+		<!-- Priča 2: Putopisi -->
+		<article class="story-card" data-cat="putopisi" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+			<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+				<span style="font-size: 0.75rem; font-weight: bold; color: #ff0404; text-transform: uppercase;">🚛 Putopisi i drumovi</span>
+				<span style="font-size: 0.8rem; color: #64748b;">Relacija: Srbija – Mađarska – EU • Međunarodni transport</span>
+			</div>
+			<h2 style="color: #0f172a; margin: 0 0 0.6rem 0; font-size: 1.35rem;">Noćni prelazak granice i ritam života na međunarodnim turama</h2>
+			<p style="color: #475569; line-height: 1.6; margin: 0;">Kilometri kroz Panonsku niziju, čekanje na terminalima, priprema papira (CMR, dozvole) i kako organizovati odmor u kabini kada tura ne trpi kašnjenje...</p>
+			
+			<div class="story-full" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; color: #334155; line-height: 1.7;">
+				<p style="margin-top: 0;">Na međunarodnim rutama najveći neprijatelj nije sam put, već nepredvidiva zadržavanja na graničnim prelazima koja jedu vreme vožnje na tahografu. Dobra priprema dokumentacije pre polaska i praćenje stanja na prelazima štede sate čekanja.</p>
+				<p style="margin-bottom: 0;">Kada se točkovi konačno zakotrljaju ka centralnoj Evropi, rutina u kabini, ispravna tehnika i pouzdan internet na putu čine da hiljade kilometara prođu mirno i bez stresa.</p>
+			</div>
+
+			<button class="toggle-story-btn" type="button" style="margin-top: 1rem; background: #f8fafc; color: #0660f0; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.45rem 0.9rem; border-radius: 4px; cursor: pointer;">Pročitaj celu priču ↓</button>
+		</article>
+
+		<!-- Priča 3: Moto i tehnika -->
+		<article class="story-card" data-cat="moto" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+			<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+				<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">🏍️ Moto i tehnika</span>
+				<span style="font-size: 0.8rem; color: #64748b;">Tema: Sezonska priprema i mehanika</span>
+			</div>
+			<h2 style="color: #0f172a; margin: 0 0 0.6rem 0; font-size: 1.35rem;">Šta obavezno prekontrolisati na dvotočkašu posle zimske pauze</h2>
+			<p style="color: #475569; line-height: 1.6; margin: 0;">Pre prvog ozbiljnog izlaska na otvoreni put: provera semeringa prednje viljuške, kočione tečnosti, lanca i pritiska u gumama koje su stajale u garaži...</p>
+			
+			<div class="story-full" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; color: #334155; line-height: 1.7;">
+				<p style="margin-top: 0;">Stajanje tokom zime najviše utiče na gume, akumulator i kočionu tečnost koja vremenom upija vlagu. Pre prve vožnje potrebno je oprati i podmazati lanac, proveriti zategnutost i pregledati štapove prednje viljuške da nema tragova ulja na semerinzima.</p>
+				<p style="margin-bottom: 0;">Sveže ulje i filter pre početka sezone obezbeđuju miran rad menjača i kvačila tokom celog leta.</p>
+			</div>
+
+			<button class="toggle-story-btn" type="button" style="margin-top: 1rem; background: #f8fafc; color: #0660f0; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.45rem 0.9rem; border-radius: 4px; cursor: pointer;">Pročitaj celu priču ↓</button>
+		</article>
+
+	</div>
+
+	<!-- Forma za pisanje nove priče ili putopisa -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">✍️ Napiši Novu Priču ili Putopis</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Zabeleži zanimljiv kvar iz radionice, moto priču ili utiske sa puta:</p>
+
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-top: 1rem;">
+			<input id="story-title" type="text" placeholder="Naslov priče ili putopisa" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<select id="story-cat" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;">
+				<option value="radionica">🔧 Priče iz radionice</option>
+				<option value="putopisi">🚛 Putopisi i drumovi</option>
+				<option value="moto">🏍️ Moto i tehnika</option>
+			</select>
+			<input id="story-meta" type="text" placeholder="Lokacija / Vozilo / Ruta" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+		</div>
+
+		<textarea id="story-excerpt" placeholder="Kratak uvod (sažetak priče koji se vidi odmah)..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; height: 60px; margin-top: 0.8rem;"></textarea>
+		<textarea id="story-body" placeholder="Kompletan tekst priče ili putopisa..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; height: 110px; margin-top: 0.8rem;"></textarea>
+
+		<button id="add-story-btn" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.7rem 1.2rem; border-radius: 4px; cursor: pointer; margin-top: 0.8rem;">Objavi priču</button>
+	</section>
+
+	<script is:inline>
+		// Filtriranje priča po kategoriji
+		var filterBtns = document.querySelectorAll('.story-filter-btn');
+		filterBtns.forEach(function(btn) {
+			btn.onclick = function() {
+				filterBtns.forEach(function(b) {
+					b.style.background = '#ffffff';
+					b.style.color = '#334155';
+					b.style.border = '1px solid #cbd5e1';
+				});
+				btn.style.background = '#0660f0';
+				btn.style.color = '#ffffff';
+				btn.style.border = 'none';
+
+				var cat = btn.getAttribute('data-cat');
+				var cards = document.querySelectorAll('.story-card');
+				cards.forEach(function(card) {
+					if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+						card.style.display = 'block';
+					} else {
+						card.style.display = 'none';
+					}
+				});
+			};
+		});
+
+		// Otvaranje / zatvaranje celog teksta priče
+		function attachToggleEvents() {
+			document.querySelectorAll('.toggle-story-btn').forEach(function(btn) {
+				btn.onclick = function() {
+					var fullText = btn.parentElement.querySelector('.story-full');
+					if (fullText.style.display === 'none') {
+						fullText.style.display = 'block';
+						btn.textContent = 'Sakrij tekst ↑';
+					} else {
+						fullText.style.display = 'none';
+						btn.textContent = 'Pročitaj celu priču ↓';
+					}
+				};
+			});
+		}
+		attachToggleEvents();
+
+		// Dodavanje nove priče na stranicu
+		document.getElementById('add-story-btn').onclick = function() {
+			var title = document.getElementById('story-title').value;
+			var cat = document.getElementById('story-cat').value;
+			var meta = document.getElementById('story-meta').value || 'Automotolink arhiva';
+			var excerpt = document.getElementById('story-excerpt').value;
+			var body = document.getElementById('story-body').value;
+
+			if (!title || !excerpt) {
+				alert('Unesite naslov i kratak uvod priče!');
+				return;
+			}
+
+			var catMeta = {
+				radionica: { label: '🔧 Priče iz radionice', color: '#0660f0' },
+				putopisi: { label: '🚛 Putopisi i drumovi', color: '#ff0404' },
+				moto: { label: '🏍️ Moto i tehnika', color: '#0660f0' }
+			};
+
+			var article = document.createElement('article');
+			article.className = 'story-card';
+			article.setAttribute('data-cat', cat);
+			article.style.cssText = 'background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;';
+
+			var fullBlock = body
+				? '<div class="story-full" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; color: #334155; line-height: 1.7;"><p style="margin: 0;">' + body + '</p></div><button class="toggle-story-btn" type="button" style="margin-top: 1rem; background: #f8fafc; color: #0660f0; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.45rem 0.9rem; border-radius: 4px; cursor: pointer;">Pročitaj celu priču ↓</button>'
+				: '';
+
+			article.innerHTML =
+				'<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">' +
+					'<span style="font-size: 0.75rem; font-weight: bold; color: ' + catMeta[cat].color + '; text-transform: uppercase;">' + catMeta[cat].label + '</span>' +
+					'<span style="font-size: 0.8rem; color: #64748b;">' + meta + '</span>' +
+				'</div>' +
+				'<h2 style="color: #0f172a; margin: 0 0 0.6rem 0; font-size: 1.35rem;">' + title + '</h2>' +
+				'<p style="color: #475569; line-height: 1.6; margin: 0;">' + excerpt + '</p>' +
+				fullBlock;
+
+			var container = document.getElementById('stories-container');
+			container.insertBefore(article, container.firstChild);
+			attachToggleEvents();
+
+			document.getElementById('story-title').value = '';
+			document.getElementById('story-meta').value = '';
+			document.getElementById('story-excerpt').value = '';
+			document.getElementById('story-body').value = '';
+		};
+	</script>
+</Layout>

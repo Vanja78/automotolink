@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<!-- Naslovni blok (Hero) -->
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 2rem; margin-bottom: 2rem;">
+		<span style="display: inline-block; background: #e0e7ff; color: #0660f0; font-size: 0.8rem; font-weight: bold; padding: 0.25rem 0.6rem; border-radius: 4px; margin-bottom: 0.8rem;">RADIONIČKI PORTAL • AUTO-MOTO • TEHNIKA</span>
+		<h1 style="font-size: 2.3rem; color: #0f172a; margin: 0 0 0.7rem 0; line-height: 1.2;">
+			Automotolink — <span style="color: #0660f0;">Mehanika</span>, <span style="color: #ff0404;">Dijagnostika</span> i Drumska Iskustva
+		</h1>
+		<p style="color: #475569; font-size: 1.05rem; line-height: 1.6; max-width: 760px; margin: 0 0 1.4rem 0;">
+			Praktična baza znanja iz radionice: kodovi grešaka, momenti pritezanja, OBD-II pinout šeme, praćenje restauracije, ponuda ispitanih delova i priče sa međunarodnih drumova.
+		</p>
+		<div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+			<a href="/garaza" style="background: #0660f0; color: #ffffff; text-decoration: none; font-weight: bold; padding: 0.7rem 1.3rem; border-radius: 4px;">🛠️ Otvori Garažu i Alate</a>
+			<a href="/dijagnostika" style="background: #ffffff; color: #0660f0; text-decoration: none; font-weight: bold; border: 1px solid #0660f0; padding: 0.7rem 1.3rem; border-radius: 4px;">🔌 OBD-II Pinout & KKL</a>
+		</div>
+	</section>
+
+	<!-- Mreža kartica ka svim rubrikama portala -->
+	<section style="margin-bottom: 2rem;">
+		<h2 style="color: #0f172a; font-size: 1.35rem; margin: 0 0 1rem 0;">🧭 Rubrike Portala</h2>
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem;">
+
+			<a href="/garaza" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<h3 style="color: #0660f0; margin: 0 0 0.5rem 0; font-size: 1.15rem;">🛠️ Garaža & Mehanika</h3>
+					<p style="color: #475569; font-size: 0.9rem; line-height: 1.5; margin: 0;">Baza OBD kodova grešaka, momenti pritezanja, kalkulator cene servisa sa predračunom i dnevnik popravki.</p>
+				</div>
+				<span style="margin-top: 1rem; color: #0660f0; font-weight: bold; font-size: 0.85rem;">Otvori sekciju →</span>
+			</a>
+
+			<a href="/dijagnostika" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<h3 style="color: #0660f0; margin: 0 0 0.5rem 0; font-size: 1.15rem;">🔌 Dijagnostika & Pinout</h3>
+					<p style="color: #475569; font-size: 0.9rem; line-height: 1.5; margin: 0;">Raspored 16 pinova na OBD-II konektoru, položaji prekidača na KKL kablu, obojeni adapteri i COM podešavanja.</p>
+				</div>
+				<span style="margin-top: 1rem; color: #0660f0; font-weight: bold; font-size: 0.85rem;">Otvori sekciju →</span>
+			</a>
+
+			<a href="/restauracija" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<h3 style="color: #0660f0; margin: 0 0 0.5rem 0; font-size: 1.15rem;">🎨 Restauracija & Limarija</h3>
+					<p style="color: #475569; font-size: 0.9rem; line-height: 1.5; margin: 0;">Praćenje obnove vozila u 10 koraka (0%–100%), evidencija šifri boja i kalkulator mešanja laka, baze i špric-gita.</p>
+				</div>
+				<span style="margin-top: 1rem; color: #0660f0; font-weight: bold; font-size: 0.85rem;">Otvori sekciju →</span>
+			</a>
+
+			<a href="/projekti" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<h3 style="color: #0660f0; margin: 0 0 0.5rem 0; font-size: 1.15rem;">💡 Projekti & Inovacije</h3>
+					<p style="color: #475569; font-size: 0.9rem; line-height: 1.5; margin: 0;">Specijalni radionički alati, prepravke interfejsa, grejanje radionice i razvojne ideje po statusima.</p>
+				</div>
+				<span style="margin-top: 1rem; color: #0660f0; font-weight: bold; font-size: 0.85rem;">Otvori sekciju →</span>
+			</a>
+
+			<a href="/delovi" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<h3 style="color: #ff0404; margin: 0 0 0.5rem 0; font-size: 1.15rem;">⚙️ Delovi & Oglasi</h3>
+					<p style="color: #475569; font-size: 0.9rem; line-height: 1.5; margin: 0;">Ponuda ispitanih polovnih i novih delova sa pretragom po modelu vozila i kataloškom (OEM) broju.</p>
+				</div>
+				<span style="margin-top: 1rem; color: #ff0404; font-weight: bold; font-size: 0.85rem;">Pregledaj delove →</span>
+			</a>
+
+			<a href="/price" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<h3 style="color: #0660f0; margin: 0 0 0.5rem 0; font-size: 1.15rem;">📖 Priče & Putopisi</h3>
+					<p style="color: #475569; font-size: 0.9rem; line-height: 1.5; margin: 0;">Realni slučajevi sa kanala, moto beleške i priče sa međunarodnih transportnih ruta.</p>
+				</div>
+				<span style="margin-top: 1rem; color: #0660f0; font-weight: bold; font-size: 0.85rem;">Čitaj priče →</span>
+			</a>
+
+		</div>
+	</section>
+
+	<!-- Podsetnik za Servis po Šifri Klijenta -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">🔑 Provera Statusa Servisa po Šifri Radnog Naloga</h2>
+		<p style="color: #475569; font-size: 0.9rem; margin-bottom: 1rem;">Unesite šifru klijenta / radnog naloga (npr. <strong>AML-101</strong>, <strong>AML-102</strong> ili <strong>AML-103</strong>) za brzi uvid u fazu radova:</p>
+
+		<div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+			<input id="client-code" type="text" placeholder="Unesite šifru naloga (npr. AML-101)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.65rem; border-radius: 4px; flex: 1; min-width: 220px;" />
+			<button id="check-status-btn" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.65rem 1.2rem; border-radius: 4px; cursor: pointer;">Proveri status</button>
+		</div>
+
+		<div id="status-result" style="display: none; margin-top: 1.2rem; padding: 1rem; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; color: #0f172a;"></div>
+	</section>
+
+	<script is:inline>
+		var radniNalozi = {
+			'AML-101': {
+				vozilo: 'Opel Insignia 2.0 CDTI',
+				faza: '80% — Sklapanje kartera, provera pritiska ulja i dijagnostika',
+				napomena: 'Zamenjena gumica uljne pumpe i leteći ležajevi. Spremno za probnu vožnju.'
+			},
+			'AML-102': {
+				vozilo: 'Lancia Lybra 2.0 20V LPG',
+				faza: '100% — Završeno i testirano',
+				napomena: 'Sređena instalacija lambda sonde, podešena smeša na plinu i obrisane greške.'
+			},
+			'AML-103': {
+				vozilo: 'Saab 9-3 2.2 TiD',
+				faza: '50% — Limarsko-farbarska priprema u toku',
+				napomena: 'Završena epoksi zaštita rubova, sledi nanošenje 2K špric-gita.'
+			}
+		};
+
+		document.getElementById('check-status-btn').onclick = function() {
+			var code = document.getElementById('client-code').value.trim().toUpperCase();
+			var resBox = document.getElementById('status-result');
+
+			if (!code) {
+				resBox.style.display = 'block';
+				resBox.style.borderLeftColor = '#ff0404';
+				resBox.innerHTML = '<strong style="color: #ff0404;">Unesite šifru radnog naloga!</strong>';
+				return;
+			}
+
+			var nalog = radniNalozi[code];
+			resBox.style.display = 'block';
+
+			if (nalog) {
+				resBox.style.borderLeftColor = '#0660f0';
+				resBox.innerHTML =
+					'<div style="margin-bottom: 0.4rem;"><strong style="color: #0660f0; font-size: 1.05rem;">' + code + ' — ' + nalog.vozilo + '</strong></div>' +
+					'<div style="margin-bottom: 0.4rem;"><strong>Trenutna faza:</strong> <span style="color: #ff0404; font-weight: bold;">' + nalog.faza + '</span></div>' +
+					'<div style="color: #475569; font-size: 0.9rem;"><strong>Napomena majstora:</strong> ' + nalog.napomena + '</div>';
+			} else {
+				resBox.style.borderLeftColor = '#ff0404';
+				resBox.innerHTML = '<strong style="color: #ff0404;">Šifra "' + code + '" nije pronađena.</strong> <span style="color: #475569;">Proverite broj naloga (probajte AML-101, AML-102 ili AML-103).</span>';
+			}
+		};
+	</script>
+</Layout>

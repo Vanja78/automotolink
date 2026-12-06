@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<h1 style="font-size: 2.2rem; color: #0660f0; margin-bottom: 0.5rem;">💡 Ideje, Projekti i Inovacije</h1>
+		<p style="color: #334155;">Razvojni kutak: modifikacije vozila, specijalni radionički alati, tehnički eksperimenti i nove ideje.</p>
+	</div>
+
+	<!-- Filter po statusu projekta -->
+	<div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem;">
+		<button class="filter-proj-btn" data-status="all" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Svi projekti</button>
+		<button class="filter-proj-btn" data-status="ideja" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">🧠 Ideja / Koncept</button>
+		<button class="filter-proj-btn" data-status="izrada" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">⚙️ U izradi</button>
+		<button class="filter-proj-btn" data-status="gotovo" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">✅ Testirano i radi</button>
+	</div>
+
+	<!-- Lista Projekata i Inovacija -->
+	<div id="projects-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+		
+		<div class="project-card" data-status="gotovo" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+			<div>
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+					<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">Dijagnostika / Alat</span>
+					<span style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">Testirano i radi</span>
+				</div>
+				<h3 style="color: #0f172a; margin: 0 0 0.5rem 0;">Univerzalni KKL razdelnik sa prekidačima</h3>
+				<p style="color: #475569; font-size: 0.9rem; line-height: 1.5;">Prepravka standardnog FT232RL interfejsa sa 4-položajnim prekidačem za direktan pristup motoru, ABS-u, Airbag-u i klimi bez menjanja adaptera.</p>
+			</div>
+			<div style="margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; font-size: 0.8rem; color: #64748b;">
+				<strong>Napomena:</strong> Pin 7 (Motor), Pin 1/9 (ABS), Pin 3 (Airbag), Pin 12/13.
+			</div>
+		</div>
+
+		<div class="project-card" data-status="izrada" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+			<div>
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+					<span style="font-size: 0.75rem; font-weight: bold; color: #ff0404; text-transform: uppercase;">Radionički sistem</span>
+					<span style="background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">U izradi</span>
+				</div>
+				<h3 style="color: #0f172a; margin: 0 0 0.5rem 0;">Autonomno dizel grejanje radionice</h3>
+				<p style="color: #475569; font-size: 0.9rem; line-height: 1.5;">Povezivanje dizel grejača sa izmenjivačem toplote i bafer rezervoarom od 100L za brzo zagrevanje radioničkog prostora uz minimalnu potrošnju.</p>
+			</div>
+			<div style="margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; font-size: 0.8rem; color: #64748b;">
+				<strong>Status:</strong> Testiranje cirkulacione pumpe i termostata.
+			</div>
+		</div>
+
+		<div class="project-card" data-status="ideja" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+			<div>
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+					<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">Softver / Praćenje</span>
+					<span style="background: #e0e7ff; color: #1e40af; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">Ideja / Koncept</span>
+				</div>
+				<h3 style="color: #0f172a; margin: 0 0 0.5rem 0;">Klijentski uvid u tok popravke (0%–100%)</h3>
+				<p style="color: #475569; font-size: 0.9rem; line-height: 1.5;">Sistem gde vlasnik vozila preko šifre radnog naloga vidi u kojoj je fazi mehanika ili limarija bez stalnog pozivanja telefonom.</p>
+			</div>
+			<div style="margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; font-size: 0.8rem; color: #64748b;">
+				<strong>Cilj:</strong> Integracija sa bazom radnih naloga na portalu.
+			</div>
+		</div>
+
+	</div>
+
+	<!-- Forma za Brzi Upis Nove Ideje / Projekta -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">➕ Zabeleži Novu Ideju ili Projekat</h2>
+		<p style="color: #475569; font-size: 0.9rem;">Dodaj novu zamisao, modifikaciju ili radionički alat na tablu:</p>
+
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-top: 1rem;">
+			<input id="proj-title" type="text" placeholder="Naziv projekta / ideje" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<input id="proj-category" type="text" placeholder="Oblast (npr. Alat, Motor, Elektronika)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			<select id="proj-status" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;">
+				<option value="ideja">🧠 Ideja / Koncept</option>
+				<option value="izrada">⚙️ U izradi</option>
+				<option value="gotovo">✅ Testirano i radi</option>
+			</select>
+		</div>
+		<textarea id="proj-desc" placeholder="Tehnički opis, potrebni delovi ili princip rada..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; height: 70px; margin-top: 0.8rem;"></textarea>
+		<input id="proj-note" type="text" placeholder="Kratka tehnička napomena (opciono)" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; margin-top: 0.8rem;" />
+
+		<button id="add-proj-btn" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.7rem 1.2rem; border-radius: 4px; cursor: pointer; margin-top: 0.8rem;">Dodaj na tablu</button>
+	</section>
+
+	<script is:inline>
+		// Filtriranje projekata po statusu
+		var filterBtns = document.querySelectorAll('.filter-proj-btn');
+		filterBtns.forEach(function(btn) {
+			btn.onclick = function() {
+				filterBtns.forEach(function(b) {
+					b.style.background = '#ffffff';
+					b.style.color = '#334155';
+					b.style.border = '1px solid #cbd5e1';
+				});
+				btn.style.background = '#0660f0';
+				btn.style.color = '#ffffff';
+				btn.style.border = 'none';
+
+				var status = btn.getAttribute('data-status');
+				var cards = document.querySelectorAll('.project-card');
+				cards.forEach(function(card) {
+					if (status === 'all' || card.getAttribute('data-status') === status) {
+						card.style.display = 'flex';
+					} else {
+						card.style.display = 'none';
+					}
+				});
+			};
+		});
+
+		// Dodavanje novog projekta na tablu
+		document.getElementById('add-proj-btn').onclick = function() {
+			var title = document.getElementById('proj-title').value;
+			var category = document.getElementById('proj-category').value || 'Inovacija';
+			var status = document.getElementById('proj-status').value;
+			var desc = document.getElementById('proj-desc').value;
+			var note = document.getElementById('proj-note').value || 'U planu razrade.';
+
+			if (!title || !desc) {
+				alert('Unesite naziv i opis projekta!');
+				return;
+			}
+
+			var badgeStyle = 'background: #e0e7ff; color: #1e40af;';
+			var badgeText = 'Ideja / Koncept';
+			if (status === 'izrada') {
+				badgeStyle = 'background: #fef3c7; color: #92400e;';
+				badgeText = 'U izradi';
+			} else if (status === 'gotovo') {
+				badgeStyle = 'background: #dcfce7; color: #166534;';
+				badgeText = 'Testirano i radi';
+			}
+
+			var card = document.createElement('div');
+			card.className = 'project-card';
+			card.setAttribute('data-status', status);
+			card.style.cssText = 'background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;';
+
+			card.innerHTML =
+				'<div>' +
+					'<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">' +
+						'<span style="font-size: 0.75rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">' + category + '</span>' +
+						'<span style="' + badgeStyle + ' font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">' + badgeText + '</span>' +
+					'</div>' +
+					'<h3 style="color: #0f172a; margin: 0 0 0.5rem 0;">' + title + '</h3>' +
+					'<p style="color: #475569; font-size: 0.9rem; line-height: 1.5;">' + desc + '</p>' +
+				'</div>' +
+				'<div style="margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; font-size: 0.8rem; color: #64748b;">' +
+					'<strong>Napomena:</strong> ' + note +
+				'</div>';
+
+			var grid = document.getElementById('projects-grid');
+			grid.insertBefore(card, grid.firstChild);
+
+			document.getElementById('proj-title').value = '';
+			document.getElementById('proj-category').value = '';
+			document.getElementById('proj-desc').value = '';
+			document.getElementById('proj-note').value = '';
+		};
+	</script>
+</Layout>
