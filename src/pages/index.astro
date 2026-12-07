@@ -91,7 +91,7 @@ import Layout from '../layouts/Layout.astro';
 	<section id="rezervacija-termina" style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0660f0; border-radius: 8px; padding: 1.5rem; margin-top: 2.5rem;">
 		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.35rem;">🛠️ Rezervacija termina za popravku vozila</h2>
 		<p style="color: #334155; font-size: 0.95rem; line-height: 1.55; margin-top: 0;">
-			Čitalac popunjava prijavu bez šifre, a svako prijavljeno vozilo se odmah pojavljuje u koloni prijavljenih vozila. Administrator sa šifrom upisuje datum i vreme prijema.
+			Čitalac popunjava prijavu bez šifre, a svako prijavljeno vozilo se odmah pojavljuje u koloni prijavljenih vozila. Administrator sa šifrom upisuje datum i vreme prijema ili briše završenu prijavu.
 		</p>
 
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start;">
@@ -220,14 +220,16 @@ import Layout from '../layouts/Layout.astro';
 						'<div style="font-size: 0.84rem; color: #475569; margin-bottom: 0.35rem;">Prijavio: <strong>' + esc(item.name) + '</strong></div>' +
 						'<p style="color: #334155; font-size: 0.88rem; margin: 0 0 0.65rem 0; white-space: pre-line;">' + esc(item.issue) + '</p>' +
 						'<div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; padding-top: 0.55rem; border-top: 1px solid #e2e8f0;">' +
-							'<input type="text" class="admin-slot-input" placeholder="Datum i vreme (npr. 10.12. u 09:00)" value="' + esc(item.slot || '') + '" style="flex: 1; min-width: 185px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.42rem 0.55rem; border-radius: 4px; font-size: 0.84rem;" />' +
-							'<input type="password" class="admin-pin-input" placeholder="Šifra" style="width: 95px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.42rem 0.55rem; border-radius: 4px; font-size: 0.84rem;" />' +
-							'<button type="button" class="admin-save-slot-btn" style="background: #0f172a; color: #ffffff; font-weight: bold; border: none; padding: 0.45rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.82rem;">Sačuvaj termin</button>' +
+							'<input type="text" class="admin-slot-input" placeholder="Datum i vreme (npr. 10.12. u 09:00)" value="' + esc(item.slot || '') + '" style="flex: 1; min-width: 170px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.42rem 0.55rem; border-radius: 4px; font-size: 0.84rem;" />' +
+							'<input type="password" class="admin-pin-input" placeholder="Šifra" style="width: 85px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.42rem 0.55rem; border-radius: 4px; font-size: 0.84rem;" />' +
+							'<button type="button" class="admin-save-slot-btn" style="background: #0f172a; color: #ffffff; font-weight: bold; border: none; padding: 0.45rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.82rem;">Sačuvaj termin</button>' +
+							'<button type="button" class="admin-delete-btn" style="background: #fee2e2; color: #b91c1c; font-weight: bold; border: 1px solid #fca5a5; padding: 0.45rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.82rem;">Obriši</button>' +
 						'</div>';
 
 					var slotInput = card.querySelector('.admin-slot-input');
 					var pinInput = card.querySelector('.admin-pin-input');
 					var saveBtn = card.querySelector('.admin-save-slot-btn');
+					var delBtn = card.querySelector('.admin-delete-btn');
 
 					saveBtn.onclick = function() {
 						if (pinInput.value !== ADMIN_PIN) {
@@ -244,6 +246,20 @@ import Layout from '../layouts/Layout.astro';
 							return entry;
 						});
 						saveBookings(updated);
+						renderBookings();
+					};
+
+					delBtn.onclick = function() {
+						if (pinInput.value !== ADMIN_PIN) {
+							alert('Za brisanje unesi šifru administratora u polje Šifra.');
+							pinInput.focus();
+							return;
+						}
+						var current = loadBookings();
+						var remaining = current.filter(function(entry) {
+							return entry.id !== item.id;
+						});
+						saveBookings(remaining);
 						renderBookings();
 					};
 
