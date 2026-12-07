@@ -8,10 +8,17 @@ import Layout from '../layouts/Layout.astro';
 		<p style="color: #334155;">Zapisnik radova, dijagnostika kvarova i tehničke beleške iz garaže.</p>
 	</div>
 
-	<!-- Sekcija 1: Tabela sa dijagnostikom -->
-	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
-		<h2 style="color: #0660f0; margin-top: 0;">🔍 Dijagnostika i Kodovi Kvarova</h2>
-		<p style="color: #475569; font-size: 1rem;">Brzi podsetnik na česte greške i simptome:</p>
+	<!-- Sekcija 1: Prozor sa dijagnostikom i kodovima kvarova -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0660f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+			<div>
+				<h2 style="color: #0660f0; margin-top: 0; margin-bottom: 0.25rem;">🔍 Dijagnostika i Kodovi Kvarova</h2>
+				<p style="color: #475569; font-size: 1rem; margin: 0;">Brzi podsetnik na česte greške i simptome — klikni dugme za kompletnu listu svih kodova grešaka:</p>
+			</div>
+			<a href="/kodovi-gresaka" style="background: #0660f0; color: #ffffff; text-decoration: none; font-weight: bold; padding: 0.65rem 1.15rem; border-radius: 4px; font-size: 0.9rem;">
+				Otvori sve kodove grešaka →
+			</a>
+		</div>
 
 		<div style="overflow-x: auto;">
 			<table style="width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem; color: #334155;">

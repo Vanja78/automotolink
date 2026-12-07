@@ -1,0 +1,234 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<a href="/" style="color: #0660f0; text-decoration: none; font-weight: bold; font-size: 0.92rem;">← Nazad na početnu stranu</a>
+		<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.85rem;">
+			<span style="background: #e0e7ff; color: #0660f0; font-size: 0.8rem; font-weight: bold; padding: 0.25rem 0.65rem; border-radius: 4px;">OBD-II / EOBD BAZA</span>
+			<span style="font-size: 0.8rem; color: #475569; background: #f1f5f9; padding: 0.2rem 0.55rem; border-radius: 4px;">Dijagnostika i kodovi kvarova</span>
+		</div>
+		<h1 style="font-size: 2.1rem; color: #0f172a; margin: 0.6rem 0 0.45rem 0;">🔍 Svi Kodovi Grešaka (OBD-II / Kvarovi)</h1>
+		<p style="color: #334155; font-size: 1rem; line-height: 1.6; margin: 0;">
+			Praktična lista najčešćih dijagnostičkih kodova kvarova iz radionice — pretraži po šifri (npr. P0100, P0300), sistemu ili simptomu.
+		</p>
+	</div>
+
+	<!-- Pretraga i filteri po oblasti -->
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.75rem;">
+		<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem;">
+			<input id="dtc-search" type="text" placeholder="Pretraži kod ili opis (npr. P0234, pritisak, EGR, lambda, ABS, CAN)..." style="flex: 1; min-width: 240px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.65rem 0.8rem; border-radius: 4px; font-size: 0.92rem;" />
+			<button id="dtc-reset-btn" type="button" style="background: #f1f5f9; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.65rem 1rem; border-radius: 4px; cursor: pointer;">Resetuj</button>
+		</div>
+
+		<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+			<button class="dtc-filter-btn" data-group="all" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.45rem 0.85rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Svi kodovi</button>
+			<button class="dtc-filter-btn" data-group="gorivo" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.45rem 0.85rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Gorivo i smeša</button>
+			<button class="dtc-filter-btn" data-group="vazduh" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.45rem 0.85rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Vazduh, turbina i EGR</button>
+			<button class="dtc-filter-btn" data-group="paljenje" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.45rem 0.85rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Paljenje i senzori položaja</button>
+			<button class="dtc-filter-btn" data-group="ostalo" type="button" style="background: #ffffff; color: #334155; font-weight: bold; border: 1px solid #cbd5e1; padding: 0.45rem 0.85rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Izduv, ABS i mreža</button>
+		</div>
+	</section>
+
+	<!-- Lista svih kodova grešaka -->
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+		<div id="dtc-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.1rem;">
+
+			<div class="dtc-card" data-group="vazduh" data-search="p0100 protokomer maf senzor mase vazduha" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0100</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Vazduh / MAF</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Kvar kola merača mase vazduha (MAF)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri konektor, ožičenje, zaprljanost usisa/MAF senzora i eventualni falš vazduh posle merača.</p>
+			</div>
+
+			<div class="dtc-card" data-group="vazduh" data-search="p0101 maf protokomer opseg performanse" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0101</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Vazduh / MAF</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Signal MAF senzora van očekivanog opsega</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Uporedi očitani protok vazduha u live parametrima sa ciljnom vrednošću na leru i pod opterećenjem.</p>
+			</div>
+
+			<div class="dtc-card" data-group="vazduh" data-search="p0105 map senzor apsolutni pritisak usisne grane" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0105</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Pritisak / MAP</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Kvar senzora pritiska u usisnoj grani (MAP)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri napajanje (5V), masu i signal MAP senzora, kao i čistoću usisnog kanala/creva.</p>
+			</div>
+
+			<div class="dtc-card" data-group="paljenje" data-search="p0115 temperatura rashladne tecnosti ect senzor" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0115</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Temperatura</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Kvar senzora temperature rashladne tečnosti (ECT)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri otpor senzora i uporedi temperaturu motora sa instrument tablom i stvarnim zagrevanjem.</p>
+			</div>
+
+			<div class="dtc-card" data-group="ostalo" data-search="p0130 lambda sonda o2 senzor smesa pre katalizatora" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0130</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Lambda / O2</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Kvar kola lambda senzora (Bank 1, Sensor 1)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri grejač sonde, konektor, instalaciju i rad sonde na benzinu i eventualnom LPG režimu.</p>
+			</div>
+
+			<div class="dtc-card" data-group="gorivo" data-search="p0170 korekcija smese fuel trim siromasna bogata" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0170</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Gorivo / Smeša</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Kvar prilagođavanja smeše goriva (Fuel Trim)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri pritisak goriva, dizne, lambda regulaciju, usisni vazduh i podešenost plinskog sistema ako postoji.</p>
+			</div>
+
+			<div class="dtc-card" data-group="gorivo" data-search="p0171 presiromasna smesa bank 1 lean" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0171</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Gorivo / Smeša</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Sistem previše siromašan (Bank 1)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Najčešći uzroci: falš vazduh na usisu, slab pritisak goriva, zaprljane dizne ili pogrešna očitavanja MAF/lambda.</p>
+			</div>
+
+			<div class="dtc-card" data-group="gorivo" data-search="p0190 pritisak u railu gorivo common rail senzor" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0190</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Gorivo / Rail</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Kvar senzora pritiska goriva u sabirniku (Rail)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri konektor, kontakte i ožičenje senzora pritiska goriva i uporedi zadati i stvarni pritisak u live podacima.</p>
+			</div>
+
+			<div class="dtc-card" data-group="vazduh" data-search="p0234 preveliki pritisak punjenja turbina overboost" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0234</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Turbina / Boost</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Prekoračen pritisak punjenja turbine (Overboost)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri geometriju turbine, vakuum creva, elektroventil regulacije pritiska i MAP senzor.</p>
+			</div>
+
+			<div class="dtc-card" data-group="paljenje" data-search="p0300 visestruki misfire preskakanje paljenja cilindri" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0300</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Paljenje / Motor</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Nasumično / višestruko preskakanje paljenja</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri svećice/bobine, kablove, kompresiju, dovod goriva i zazor ventila.</p>
+			</div>
+
+			<div class="dtc-card" data-group="paljenje" data-search="p0335 senzor polozaja radilice ckp obrtaji" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0335</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Senzor radilice</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Kvar kola senzora položaja radilice (CKP)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Prati obrtaje motora (RPM) pri verglanju i radu motora; proveri zazore, opiljke i ožičenje.</p>
+			</div>
+
+			<div class="dtc-card" data-group="vazduh" data-search="p0400 egr ventil recirkulacija izduvnih gasova" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0400</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">EGR sistem</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Kvar protoka recirkulacije izduvnih gasova (EGR)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri da li je EGR ventil zaglavljen od čađi, ispravnost upravljanja i usisne kanale.</p>
+			</div>
+
+			<div class="dtc-card" data-group="ostalo" data-search="p0420 efikasnost katalizatora bank 1" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0420</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Katalizator</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Niska efikasnost katalizatora (Bank 1)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Pre zamene katalizatora proveri da nema curenja na izduvu i ispravnost prednje i zadnje lambda sonde.</p>
+			</div>
+
+			<div class="dtc-card" data-group="ostalo" data-search="p0562 napon akumulatora punjenje alternator nizak" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">P0562</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">Napajanje</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Nizak napon napajanja sistema</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Izmeri napon akumulatora pri gašenju, verglanju i radu motora, kao i glavne mase karoserije i motora.</p>
+			</div>
+
+			<div class="dtc-card" data-group="ostalo" data-search="u0100 can komunikacija prekid veze ecu modul" style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; padding: 1rem;">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 1.05rem;">U0100</strong>
+					<span style="font-size: 0.75rem; font-weight: bold; color: #475569; background: #e2e8f0; padding: 0.15rem 0.45rem; border-radius: 4px;">CAN mreža</span>
+				</div>
+				<div style="font-weight: bold; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.35rem;">Izgubljena komunikacija sa modulom motora (ECM/PCM)</div>
+				<p style="color: #334155; font-size: 0.88rem; line-height: 1.5; margin: 0;">Proveri napajanja i osigurače ECU-a, CAN-H / CAN-L linije, konektore i mase.</p>
+			</div>
+
+		</div>
+	</section>
+
+	<script is:inline>
+		(function() {
+			var searchEl = document.getElementById('dtc-search');
+			var resetEl = document.getElementById('dtc-reset-btn');
+			var filterBtns = document.querySelectorAll('.dtc-filter-btn');
+			var cards = document.querySelectorAll('.dtc-card');
+			var activeGroup = 'all';
+
+			function applyFilters() {
+				var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+				cards.forEach(function(card) {
+					var grp = card.getAttribute('data-group') || '';
+					var text = (card.textContent || '').toLowerCase() + ' ' + (card.getAttribute('data-search') || '');
+					var matchesGroup = activeGroup === 'all' || grp === activeGroup;
+					var matchesQuery = !q || text.indexOf(q) !== -1;
+					card.style.display = (matchesGroup && matchesQuery) ? 'block' : 'none';
+				});
+			}
+
+			filterBtns.forEach(function(btn) {
+				btn.onclick = function() {
+					activeGroup = btn.getAttribute('data-group') || 'all';
+					filterBtns.forEach(function(b) {
+						b.style.background = '#ffffff';
+						b.style.color = '#334155';
+						b.style.border = '1px solid #cbd5e1';
+					});
+					btn.style.background = '#0660f0';
+					btn.style.color = '#ffffff';
+					btn.style.border = 'none';
+					applyFilters();
+				};
+			});
+
+			if (searchEl) {
+				searchEl.oninput = applyFilters;
+			}
+
+			if (resetEl) {
+				resetEl.onclick = function() {
+					if (searchEl) searchEl.value = '';
+					activeGroup = 'all';
+					filterBtns.forEach(function(b, idx) {
+						if (idx === 0) {
+							b.style.background = '#0660f0';
+							b.style.color = '#ffffff';
+							b.style.border = 'none';
+						} else {
+							b.style.background = '#ffffff';
+							b.style.color = '#334155';
+							b.style.border = '1px solid #cbd5e1';
+						}
+					});
+					applyFilters();
+				};
+			}
+		})();
+	</script>
+</Layout>
