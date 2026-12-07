@@ -87,49 +87,196 @@ import Layout from '../layouts/Layout.astro';
 		<div id="status-result" style="display: none; margin-top: 1.2rem; padding: 1rem; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; color: #0f172a;"></div>
 	</section>
 
+	<!-- Rezervacija termina popravke vozila na dnu početne stranice -->
+	<section id="rezervacija-termina" style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0660f0; border-radius: 8px; padding: 1.5rem; margin-top: 2.5rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.35rem;">🛠️ Rezervacija termina za popravku vozila</h2>
+		<p style="color: #334155; font-size: 0.95rem; line-height: 1.55; margin-top: 0;">
+			Čitalac popunjava prijavu bez šifre, a svako prijavljeno vozilo se odmah pojavljuje u koloni prijavljenih vozila. Administrator sa šifrom upisuje datum i vreme prijema.
+		</p>
+
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start;">
+			<!-- Leva kolona: Forma za čitaoca (bez šifre) -->
+			<form id="booking-form" style="display: flex; flex-direction: column; gap: 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1.1rem;">
+				<h3 style="color: #0f172a; margin: 0; font-size: 1.05rem;">➕ Nova prijava vozila</h3>
+				<input id="bk-name" type="text" placeholder="Ime i prezime / kontakt" required style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.65rem; border-radius: 4px;" />
+				<input id="bk-vehicle" type="text" placeholder="Vozilo i godište (npr. Lancia Lybra 2.0, 2003)" required style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.65rem; border-radius: 4px;" />
+				<textarea id="bk-issue" placeholder="Kratak opis kvara ili radova (mehanika, dijagnostika, limarija...)" required style="width: 100%; box-sizing: border-box; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.65rem; border-radius: 4px; height: 75px;"></textarea>
+				<button id="bk-submit-btn" type="submit" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.7rem 1.2rem; border-radius: 4px; cursor: pointer;">
+					Pošalji zahtev za termin
+				</button>
+			</form>
+
+			<!-- Desna kolona: Prijavljena vozila + dodeljeni termini i admin unos -->
+			<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1.1rem;">
+				<h3 style="color: #0f172a; margin: 0 0 0.75rem 0; font-size: 1.05rem;">🚗 Prijavljena vozila</h3>
+				<div id="bookings-list" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
+			</div>
+		</div>
+	</section>
+
 	<script is:inline>
-		var radniNalozi = {
-			'AML-101': {
-				vozilo: 'Opel Insignia 2.0 CDTI',
-				faza: '80% — Sklapanje kartera, provera pritiska ulja i dijagnostika',
-				napomena: 'Zamenjena gumica uljne pumpe i leteći ležajevi. Spremno za probnu vožnju.'
-			},
-			'AML-102': {
-				vozilo: 'Lancia Lybra 2.0 20V LPG',
-				faza: '100% — Završeno i testirano',
-				napomena: 'Sređena instalacija lambda sonde, podešena smeša na plinu i obrisane greške.'
-			},
-			'AML-103': {
-				vozilo: 'Saab 9-3 2.2 TiD',
-				faza: '50% — Limarsko-farbarska priprema u toku',
-				napomena: 'Završena epoksi zaštita rubova, sledi nanošenje 2K špric-gita.'
+		(function() {
+			var radniNalozi = {
+				'AML-101': {
+					vozilo: 'Opel Insignia 2.0 CDTI',
+					faza: '80% — Sklapanje kartera, provera pritiska ulja i dijagnostika',
+					napomena: 'Zamenjena gumica uljne pumpe i leteći ležajevi. Spremno za probnu vožnju.'
+				},
+				'AML-102': {
+					vozilo: 'Lancia Lybra 2.0 20V LPG',
+					faza: '100% — Završeno i testirano',
+					napomena: 'Sređena instalacija lambda sonde, podešena smeša na plinu i obrisane greške.'
+				},
+				'AML-103': {
+					vozilo: 'Saab 9-3 2.2 TiD',
+					faza: '50% — Limarsko-farbarska priprema u toku',
+					napomena: 'Završena epoksi zaštita rubova, sledi nanošenje 2K špric-gita.'
+				}
+			};
+
+			var checkBtn = document.getElementById('check-status-btn');
+			if (checkBtn) {
+				checkBtn.onclick = function() {
+					var code = document.getElementById('client-code').value.trim().toUpperCase();
+					var resBox = document.getElementById('status-result');
+
+					if (!code) {
+						resBox.style.display = 'block';
+						resBox.style.borderLeftColor = '#ff0404';
+						resBox.innerHTML = '<strong style="color: #ff0404;">Unesite šifru radnog naloga!</strong>';
+						return;
+					}
+
+					var nalog = radniNalozi[code];
+					resBox.style.display = 'block';
+
+					if (nalog) {
+						resBox.style.borderLeftColor = '#0660f0';
+						resBox.innerHTML =
+							'<div style="margin-bottom: 0.4rem;"><strong style="color: #0660f0; font-size: 1.05rem;">' + code + ' — ' + nalog.vozilo + '</strong></div>' +
+							'<div style="margin-bottom: 0.4rem;"><strong>Trenutna faza:</strong> <span style="color: #ff0404; font-weight: bold;">' + nalog.faza + '</span></div>' +
+							'<div style="color: #475569; font-size: 0.9rem;"><strong>Napomena majstora:</strong> ' + nalog.napomena + '</div>';
+					} else {
+						resBox.style.borderLeftColor = '#ff0404';
+						resBox.innerHTML = '<strong style="color: #ff0404;">Šifra "' + code + '" nije pronađena.</strong> <span style="color: #475569;">Proverite broj naloga (probajte AML-101, AML-102 ili AML-103).</span>';
+					}
+				};
 			}
-		};
 
-		document.getElementById('check-status-btn').onclick = function() {
-			var code = document.getElementById('client-code').value.trim().toUpperCase();
-			var resBox = document.getElementById('status-result');
+			var STORAGE_KEY = 'automotolink_repair_bookings_v1';
+			var ADMIN_PIN = '1978';
 
-			if (!code) {
-				resBox.style.display = 'block';
-				resBox.style.borderLeftColor = '#ff0404';
-				resBox.innerHTML = '<strong style="color: #ff0404;">Unesite šifru radnog naloga!</strong>';
-				return;
+			var formEl = document.getElementById('booking-form');
+			var nameEl = document.getElementById('bk-name');
+			var vehicleEl = document.getElementById('bk-vehicle');
+			var issueEl = document.getElementById('bk-issue');
+			var listEl = document.getElementById('bookings-list');
+
+			function esc(s) {
+				return String(s || '')
+					.replace(/&/g, '&amp;')
+					.replace(/</g, '&lt;')
+					.replace(/>/g, '&gt;')
+					.replace(/"/g, '&quot;');
 			}
 
-			var nalog = radniNalozi[code];
-			resBox.style.display = 'block';
-
-			if (nalog) {
-				resBox.style.borderLeftColor = '#0660f0';
-				resBox.innerHTML =
-					'<div style="margin-bottom: 0.4rem;"><strong style="color: #0660f0; font-size: 1.05rem;">' + code + ' — ' + nalog.vozilo + '</strong></div>' +
-					'<div style="margin-bottom: 0.4rem;"><strong>Trenutna faza:</strong> <span style="color: #ff0404; font-weight: bold;">' + nalog.faza + '</span></div>' +
-					'<div style="color: #475569; font-size: 0.9rem;"><strong>Napomena majstora:</strong> ' + nalog.napomena + '</div>';
-			} else {
-				resBox.style.borderLeftColor = '#ff0404';
-				resBox.innerHTML = '<strong style="color: #ff0404;">Šifra "' + code + '" nije pronađena.</strong> <span style="color: #475569;">Proverite broj naloga (probajte AML-101, AML-102 ili AML-103).</span>';
+			function loadBookings() {
+				try {
+					return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+				} catch (e) {
+					return [];
+				}
 			}
-		};
+
+			function saveBookings(items) {
+				try {
+					localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+				} catch (e) {}
+			}
+
+			function renderBookings() {
+				if (!listEl) return;
+				var items = loadBookings();
+				listEl.innerHTML = '';
+
+				if (!items.length) {
+					listEl.innerHTML = '<div style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 0.9rem; color: #64748b; font-size: 0.9rem;">Još uvek nema prijavljenih vozila.</div>';
+					return;
+				}
+
+				items.forEach(function(item) {
+					var card = document.createElement('div');
+					card.style.cssText = 'background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.9rem;';
+
+					var slotHtml = item.slot
+						? '<span style="display: inline-block; background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: bold; padding: 0.2rem 0.55rem; border-radius: 4px;">Termin: ' + esc(item.slot) + '</span>'
+						: '<span style="display: inline-block; background: #fef3c7; color: #92400e; font-size: 0.8rem; font-weight: bold; padding: 0.2rem 0.55rem; border-radius: 4px;">Čeka datum i vreme</span>';
+
+					card.innerHTML =
+						'<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.45rem; margin-bottom: 0.35rem;">' +
+							'<strong style="color: #0f172a; font-size: 0.96rem;">' + esc(item.vehicle) + '</strong>' +
+							slotHtml +
+						'</div>' +
+						'<div style="font-size: 0.84rem; color: #475569; margin-bottom: 0.35rem;">Prijavio: <strong>' + esc(item.name) + '</strong></div>' +
+						'<p style="color: #334155; font-size: 0.88rem; margin: 0 0 0.65rem 0; white-space: pre-line;">' + esc(item.issue) + '</p>' +
+						'<div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; padding-top: 0.55rem; border-top: 1px solid #e2e8f0;">' +
+							'<input type="text" class="admin-slot-input" placeholder="Datum i vreme (npr. 10.12. u 09:00)" value="' + esc(item.slot || '') + '" style="flex: 1; min-width: 185px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.42rem 0.55rem; border-radius: 4px; font-size: 0.84rem;" />' +
+							'<input type="password" class="admin-pin-input" placeholder="Šifra" style="width: 95px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.42rem 0.55rem; border-radius: 4px; font-size: 0.84rem;" />' +
+							'<button type="button" class="admin-save-slot-btn" style="background: #0f172a; color: #ffffff; font-weight: bold; border: none; padding: 0.45rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.82rem;">Sačuvaj termin</button>' +
+						'</div>';
+
+					var slotInput = card.querySelector('.admin-slot-input');
+					var pinInput = card.querySelector('.admin-pin-input');
+					var saveBtn = card.querySelector('.admin-save-slot-btn');
+
+					saveBtn.onclick = function() {
+						if (pinInput.value !== ADMIN_PIN) {
+							alert('Pogrešna šifra administratora.');
+							pinInput.focus();
+							return;
+						}
+						var newSlot = slotInput.value.trim();
+						var current = loadBookings();
+						var updated = current.map(function(entry) {
+							if (entry.id === item.id) {
+								entry.slot = newSlot;
+							}
+							return entry;
+						});
+						saveBookings(updated);
+						renderBookings();
+					};
+
+					listEl.appendChild(card);
+				});
+			}
+
+			if (formEl) {
+				formEl.onsubmit = function(e) {
+					e.preventDefault();
+					var name = nameEl.value.trim();
+					var vehicle = vehicleEl.value.trim();
+					var issue = issueEl.value.trim();
+					if (!name || !vehicle || !issue) return;
+
+					var items = loadBookings();
+					items.unshift({
+						id: String(Date.now()),
+						name: name,
+						vehicle: vehicle,
+						issue: issue,
+						slot: ''
+					});
+					saveBookings(items);
+
+					nameEl.value = '';
+					vehicleEl.value = '';
+					issueEl.value = '';
+					renderBookings();
+				};
+			}
+
+			renderBookings();
+		})();
 	</script>
 </Layout>
