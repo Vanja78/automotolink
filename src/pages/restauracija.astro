@@ -15,7 +15,6 @@ import Layout from '../layouts/Layout.astro';
 				<span style="display: inline-block; background: #e0e7ff; color: #0660f0; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">VOZILO #1</span>
 				<h2 style="color: #0f172a; margin: 0.3rem 0 0 0; font-size: 1.3rem;">🚘 Projekat Restauracije — Vozilo #1</h2>
 			</div>
-			
 		</div>
 
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
@@ -111,13 +110,13 @@ import Layout from '../layouts/Layout.astro';
 			</div>
 			<div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 0.6rem 1rem; border-radius: 6px; text-align: right;">
 				<span style="font-size: 0.8rem; color: #475569; display: block;">Ukupan napredak</span>
-				<strong id="restoration-percent" style="font-size: 1.5rem; color: #ff0404;">40%</strong>
+				<strong id="restoration-percent" style="font-size: 1.5rem; color: #ff0404;">20%</strong>
 			</div>
 		</div>
 
 		<!-- Progress bar -->
 		<div style="width: 100%; background: #e2e8f0; height: 14px; border-radius: 999px; overflow: hidden; margin-bottom: 1.5rem;">
-			<div id="restoration-bar" style="width: 40%; background: #0660f0; height: 100%; transition: width 0.3s ease;"></div>
+			<div id="restoration-bar" style="width: 20%; background: #0660f0; height: 100%; transition: width 0.3s ease;"></div>
 		</div>
 
 		<!-- 10 koraka limarsko-farbarskog procesa -->
@@ -131,11 +130,11 @@ import Layout from '../layouts/Layout.astro';
 				<span style="color: #0f172a; font-size: 0.9rem;"><strong>20%</strong> — Skidanje stare farbe i peskarenje</span>
 			</label>
 			<label style="display: flex; align-items: center; gap: 0.6rem; background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.7rem; border-radius: 6px; cursor: pointer;">
-				<input type="checkbox" class="step-check" checked style="width: 18px; height: 18px; accent-color: #0660f0;" />
+				<input type="checkbox" class="step-check" style="width: 18px; height: 18px; accent-color: #0660f0;" />
 				<span style="color: #0f172a; font-size: 0.9rem;"><strong>30%</strong> — Krojenje i varenje limarije</span>
 			</label>
 			<label style="display: flex; align-items: center; gap: 0.6rem; background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.7rem; border-radius: 6px; cursor: pointer;">
-				<input type="checkbox" class="step-check" checked style="width: 18px; height: 18px; accent-color: #0660f0;" />
+				<input type="checkbox" class="step-check" style="width: 18px; height: 18px; accent-color: #0660f0;" />
 				<span style="color: #0f172a; font-size: 0.9rem;"><strong>40%</strong> — Epoksi osnovna (antikorozivna zaštita)</span>
 			</label>
 			<label style="display: flex; align-items: center; gap: 0.6rem; background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.7rem; border-radius: 6px; cursor: pointer;">
