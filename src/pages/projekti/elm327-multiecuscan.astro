@@ -1,0 +1,66 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<a href="/projekti" style="color: #0660f0; text-decoration: none; font-weight: bold; font-size: 0.92rem;">← Nazad na sve projekte</a>
+		<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.85rem;">
+			<span style="background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: bold; padding: 0.25rem 0.65rem; border-radius: 4px;">Testirano i radi</span>
+			<span style="font-size: 0.78rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">Dijagnostika / Žičani ELM327</span>
+			<span style="font-size: 0.8rem; color: #475569; background: #f1f5f9; padding: 0.2rem 0.55rem; border-radius: 4px;">MultiECUScan • CAN linija</span>
+		</div>
+		<h1 style="font-size: 2.1rem; color: #0f172a; margin: 0.6rem 0 0.45rem 0;">🔌 Žičani ELM327 za maksimalan rad sa MultiECUScan</h1>
+		<p style="color: #334155; font-size: 1rem; line-height: 1.6; margin: 0;">
+			Kompletan postupak provere, otvaranja i prepravke žičanog USB ELM327 interfejsa radi stabilne komunikacije sa CAN modulima u programu MultiECUScan, uz bezbednosne napomene iz prakse.
+		</p>
+	</div>
+
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #16a34a; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.75rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">1. Zašto je prepravka žičanog ELM327 često potrebna</h2>
+		<p style="color: #334155; font-size: 0.95rem; line-height: 1.65;">
+			Kod većeg broja povoljnih žičanih USB <strong>ELM327</strong> interfejsa na štampanoj pločici (PCB) nalazi se ugrađen poprečni terminacioni otpornik od <strong>120 Ω</strong> (često označen brojem <strong>121</strong>) direktno između CAN linija. Dok u nekim generičkim OBD aplikacijama to može da prođe bez vidljivih smetnji, u programu <strong>MultiECUScan</strong> takav otpornik na klonovima često narušava signal na CAN magistrali i ometa ili prekida komunikaciju sa upravljačkim jedinicama.
+		</p>
+		<p style="color: #334155; font-size: 0.95rem; line-height: 1.65; margin-bottom: 0;">
+			Za razliku od bežičnih verzija, <strong>žičani ELM327</strong> ima direktnu USB vezu i serijski port/drajver, pa kada je elektronika uredna i bez smetnji na CAN liniji, veza je znatno predvidljivija i stabilnija.
+		</p>
+	</section>
+
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.75rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">2. Ceo proces: provera, otvaranje i uklanjanje smetnje</h2>
+		<ol style="color: #334155; font-size: 0.95rem; line-height: 1.75; padding-left: 1.25rem; margin: 0;">
+			<li>
+				<strong>Test pre otvaranja kućišta:</strong> Poveži žičani ELM327 i u programu <strong>MultiECUScan</strong> pokreni test interfejsa (<em>Scan / Test</em>). Ako CAN moduli rade bez greške i prekida, nema potrebe da intervenišeš na pločici.
+			</li>
+			<li>
+				<strong>Isključivanje i otvaranje kućišta:</strong> Izvuci kabl iz USB porta i OBD-II utičnice vozila. Pažljivo odlepi nalepnicu ili odvrni zavrtnje i skini poklopac da dođeš do štampane pločice.
+			</li>
+			<li>
+				<strong>Pronalaženje otpornika na CAN liniji:</strong> Pregledaj pločicu oko CAN kola / linija i potraži sitan SMD otpornik oznake <strong>121</strong> (120 Ω) postavljen poprečno između CAN linija. Po potrebi proveri otpor unimetrom pre lemljenja.
+			</li>
+			<li>
+				<strong>Pažljivo uklanjanje otpornika:</strong> Zagrej krajeve otpornika lemilicom (ili odgovarajućim alatom za SMD) i skini ga bez povlačenja bakarnih padova sa pločice. Proveri lupom ili unimetrom da nije ostao kalajni kratak spoj.
+			</li>
+			<li>
+				<strong>Sklapanje i završni test u MultiECUScan:</strong> Vrati pločicu u kućište, zatvori ga, poveži na vozilo i ponovo testiraj komunikaciju sa CAN modulima u MultiECUScan-u.
+			</li>
+		</ol>
+	</section>
+
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.75rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">3. Bezbednosne napomene i česte greške</h2>
+		<ul style="color: #334155; font-size: 0.94rem; line-height: 1.7; padding-left: 1.2rem; margin-bottom: 0;">
+			<li><strong>Rad pod naponom:</strong> Nikada ne lemi dok je kabl priključen na USB ili OBD-II port.</li>
+			<li><strong>Oštećenje SMD padova:</strong> Predugo držanje lemilice na sitnom elementu može da odvoji bakar — koristi čist vrh, malo fluksa i strpljenje.</li>
+			<li><strong>Kratak spoj posle lemljenja:</strong> Uvek vizuelno proveri da kalaj nije spojio dva susedna kontakta.</li>
+			<li><strong>Dodatni moduli i adapteri:</strong> Za module koji nisu na standardnom pinu zavisi raspored pinova i eventualna upotreba odgovarajućih adaptera/kablova u MultiECUScan-u.</li>
+		</ul>
+	</section>
+
+	<section style="background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 1.35rem;">
+		<h2 style="color: #0f172a; margin-top: 0; font-size: 1.15rem;">📸 Beleške sa radionice</h2>
+		<p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin: 0;">
+			Ovde se mogu dodati fotografije otvorene pločice žičanog ELM327 interfejsa, lokacije otpornika i rezultati testiranja na konkretnim vozilima u MultiECUScan-u.
+		</p>
+	</section>
+</Layout>
