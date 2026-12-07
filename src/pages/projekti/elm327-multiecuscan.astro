@@ -57,10 +57,120 @@ import Layout from '../../layouts/Layout.astro';
 		</ul>
 	</section>
 
-	<section style="background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 1.35rem;">
-		<h2 style="color: #0f172a; margin-top: 0; font-size: 1.15rem;">📸 Beleške sa radionice</h2>
-		<p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin: 0;">
-			Ovde se mogu dodati fotografije otvorene pločice žičanog ELM327 interfejsa, lokacije otpornika i rezultati testiranja na konkretnim vozilima u MultiECUScan-u.
+	<!-- Beleške iz radionice — čitaoci mogu da upišu svoju belešku -->
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+		<h2 style="color: #0f172a; margin-top: 0; font-size: 1.25rem;">📝 Beleške iz radionice</h2>
+		<p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin-top: 0;">
+			Napiši svoje zapažanje, model vozila, iskustvo sa pločicom ili rezultat testa žičanog ELM327 u MultiECUScan-u:
 		</p>
+
+		<div id="reader-notes-list" style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.4rem;">
+			<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.95rem;">
+				<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem;">
+					<strong style="color: #0660f0; font-size: 0.92rem;">Radionica • Žičani ELM327 test</strong>
+					<span style="font-size: 0.78rem; color: #64748b;">Početna beleška</span>
+				</div>
+				<p style="color: #334155; font-size: 0.9rem; line-height: 1.55; margin: 0;">
+					Uvek prvo proveri da li CAN veza radi u MultiECUScan-u pre bilo kakvog lemljenja, a tek ako postoji smetnja na CAN liniji proveri otpornik na pločici.
+				</p>
+			</div>
+		</div>
+
+		<div style="padding-top: 1.1rem; border-top: 1px solid #e2e8f0;">
+			<h3 style="color: #0f172a; margin: 0 0 0.75rem 0; font-size: 1.05rem;">➕ Dodaj svoju belešku</h3>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem;">
+				<input id="note-author" type="text" placeholder="Ime ili nadimak" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				<input id="note-vehicle" type="text" placeholder="Vozilo / modul (npr. Fiat Bravo - Body CAN)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+			</div>
+			<textarea id="note-text" placeholder="Upiši šta si proverio, kakav je otpornik bio ili kako radi posle prepravke..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px; height: 75px; margin-top: 0.75rem;"></textarea>
+			<p id="note-error" style="display: none; color: #dc2626; font-size: 0.85rem; margin: 0.45rem 0 0 0;">Upiši tekst beleške pre dodavanja.</p>
+			<button id="add-note-btn" type="button" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.65rem 1.2rem; border-radius: 4px; cursor: pointer; margin-top: 0.75rem;">Sačuvaj belešku</button>
+		</div>
 	</section>
+
+	<script is:inline>
+		(function() {
+			var storageKey = 'automotolink_notes_elm327_multiecuscan';
+			var listEl = document.getElementById('reader-notes-list');
+			var authorEl = document.getElementById('note-author');
+			var vehicleEl = document.getElementById('note-vehicle');
+			var textEl = document.getElementById('note-text');
+			var errEl = document.getElementById('note-error');
+			var btnEl = document.getElementById('add-note-btn');
+
+			function escapeHtml(str) {
+				return String(str)
+					.replace(/&/g, '&amp;')
+					.replace(/</g, '&lt;')
+					.replace(/>/g, '&gt;')
+					.replace(/"/g, '&quot;');
+			}
+
+			function renderSavedNotes() {
+				var saved = [];
+				try {
+					saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+				} catch (e) {
+					saved = [];
+				}
+				listEl.querySelectorAll('.custom-reader-note').forEach(function(el) {
+					el.remove();
+				});
+				saved.forEach(function(item) {
+					var card = document.createElement('div');
+					card.className = 'custom-reader-note';
+					card.style.cssText = 'background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.95rem;';
+					var headerLeft = escapeHtml(item.author || 'Čitalac');
+					if (item.vehicle) {
+						headerLeft += ' • ' + escapeHtml(item.vehicle);
+					}
+					card.innerHTML =
+						'<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem;">' +
+							'<strong style="color: #0660f0; font-size: 0.92rem;">' + headerLeft + '</strong>' +
+							'<span style="font-size: 0.78rem; color: #64748b;">' + escapeHtml(item.date || '') + '</span>' +
+						'</div>' +
+						'<p style="color: #334155; font-size: 0.9rem; line-height: 1.55; margin: 0; white-space: pre-line;">' + escapeHtml(item.text) + '</p>';
+					listEl.appendChild(card);
+				});
+			}
+
+			btnEl.onclick = function() {
+				var text = textEl.value.trim();
+				if (!text) {
+					errEl.style.display = 'block';
+					textEl.focus();
+					return;
+				}
+				errEl.style.display = 'none';
+
+				var saved = [];
+				try {
+					saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+				} catch (e) {
+					saved = [];
+				}
+
+				var now = new Date();
+				var dateStr = now.toLocaleDateString('sr-RS');
+
+				saved.push({
+					author: authorEl.value.trim() || 'Čitalac',
+					vehicle: vehicleEl.value.trim(),
+					text: text,
+					date: dateStr
+				});
+
+				try {
+					localStorage.setItem(storageKey, JSON.stringify(saved));
+				} catch (e) {}
+
+				renderSavedNotes();
+				authorEl.value = '';
+				vehicleEl.value = '';
+				textEl.value = '';
+			};
+
+			renderSavedNotes();
+		})();
+	</script>
 </Layout>
