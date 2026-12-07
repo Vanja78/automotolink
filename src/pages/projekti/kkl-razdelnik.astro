@@ -1,0 +1,124 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<a href="/projekti" style="color: #0660f0; text-decoration: none; font-weight: bold; font-size: 0.92rem;">← Nazad na sve projekte</a>
+		<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.85rem;">
+			<span style="background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: bold; padding: 0.25rem 0.65rem; border-radius: 4px;">✅ Testirano i radi</span>
+			<span style="font-size: 0.78rem; font-weight: bold; color: #0660f0; text-transform: uppercase;">Dijagnostika / Radionički alat</span>
+			<span style="font-size: 0.8rem; color: #475569; background: #f1f5f9; padding: 0.2rem 0.55rem; border-radius: 4px;">OBD-II K-Line / FT232RL</span>
+		</div>
+		<h1 style="font-size: 2.1rem; color: #0f172a; margin: 0.6rem 0 0.45rem 0;">🔌 Univerzalni KKL razdelnik sa 4-položajnim prekidačem</h1>
+		<p style="color: #334155; font-size: 1rem; line-height: 1.6; margin: 0;">
+			Kompletan tehnički opis prepravke standardnog KKL dijagnostičkog kabla sa FT232RL čipom i 4-položajnim prekidačem za brz pristup motornom računaru, ABS-u, Airbag-u i dodatnim modulima vozila bez stalnog menjanja adaptera u boji.
+		</p>
+	</div>
+
+	<!-- Osnovni tehnički rezime -->
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #16a34a; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.75rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">1. Zašto je napravljen i šta rešava u praksi</h2>
+		<p style="color: #334155; font-size: 0.95rem; line-height: 1.65;">
+			Standardni KKL interfejs (USB-to-Serial sa <strong>FT232RL</strong> čipom i K/L linijom) fabrički vezuje K-liniju najčešće samo na <strong>Pin 7</strong> OBD-II konektora, što je dovoljno za očitavanje i dijagnostiku računara motora (ECU). Kada na vozilu treba pristupiti ABS modulu, Airbag centrali ili dodatnim upravljačkim jedinicama (npr. kod starijih evropskih vozila kao što je Lancia Lybra 2.0 20V u programima poput <strong>MultiECUScan</strong>), klasičan kabl bez preklopnika zahteva fizičke adaptere ili prevezivanje žica.
+		</p>
+		<p style="color: #334155; font-size: 0.95rem; line-height: 1.65; margin-bottom: 0;">
+			Ugradnjom <strong>4-položajnog preklopnika</strong> direktno u kućište/liniju KKL razdelnika dobija se stabilna, ponovljiva veza i ušteda vremena u svakodnevnom radu u radionici — posebno kada se dijagnostika koristi uporedo sa drugim alatima kao što su <strong>Würth WOW</strong> ili žični <strong>Delphi DS150E</strong> (bez Bluetooth-a).
+		</p>
+	</section>
+
+	<!-- Tabela položaja prekidača i pinout -->
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.75rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">2. Raspored 4 položaja prekidača na OBD-II konektoru</h2>
+		<p style="color: #475569; font-size: 0.92rem; line-height: 1.6;">
+			Preklopnik ima tačno <strong>4 položaja</strong>, pri čemu se K-linija iz FT232RL / KKL kola preusmerava na odgovarajući pin OBD-II (J1962) utikača, dok napajanje (Pin 16 +12V i Pin 4/5 masa) ostaje stalno povezano:
+		</p>
+
+		<div style="overflow-x: auto; margin-top: 1rem;">
+			<table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; color: #0f172a;">
+				<thead>
+					<tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; text-align: left;">
+						<th style="padding: 0.7rem 0.8rem;">Položaj prekidača</th>
+						<th style="padding: 0.7rem 0.8rem;">OBD-II Pin</th>
+						<th style="padding: 0.7rem 0.8rem;">Tipični modul / sistem</th>
+						<th style="padding: 0.7rem 0.8rem;">Praktična napomena iz rada</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 0.7rem 0.8rem;"><strong>Položaj 1</strong></td>
+						<td style="padding: 0.7rem 0.8rem;"><code style="background: #f8fafc; padding: 0.15rem 0.4rem; border-radius: 4px;">Pin 7</code></td>
+						<td style="padding: 0.7rem 0.8rem;">Motor (ECU / Motronic / ubrizgavanje)</td>
+						<td style="padding: 0.7rem 0.8rem; color: #475569;">Podrazumevani K-Line pin za osnovnu komunikaciju sa motornim računarom i čitanje grešaka/parametara.</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 0.7rem 0.8rem;"><strong>Položaj 2</strong></td>
+						<td style="padding: 0.7rem 0.8rem;"><code style="background: #f8fafc; padding: 0.15rem 0.4rem; border-radius: 4px;">Pin 1 / Pin 9</code></td>
+						<td style="padding: 0.7rem 0.8rem;">ABS / kočioni sistem (i ASR/ESP gde je mapirano)</td>
+						<td style="padding: 0.7rem 0.8rem; color: #475569;">Omogućava direktan ulaz u ABS modul bez zamene adaptera (npr. kod Lancia Lybra i srodnih platformi).</td>
+					</tr>
+					<tr style="border-bottom: 1px solid #e2e8f0;">
+						<td style="padding: 0.7rem 0.8rem;"><strong>Položaj 3</strong></td>
+						<td style="padding: 0.7rem 0.8rem;"><code style="background: #f8fafc; padding: 0.15rem 0.4rem; border-radius: 4px;">Pin 3</code></td>
+						<td style="padding: 0.7rem 0.8rem;">Airbag / SRS jedinica</td>
+						<td style="padding: 0.7rem 0.8rem; color: #475569;">Koristi se za dijagnostiku centralnog modula vazdušnih jastuka i zatezača pojaseva.</td>
+					</tr>
+					<tr>
+						<td style="padding: 0.7rem 0.8rem;"><strong>Položaj 4</strong></td>
+						<td style="padding: 0.7rem 0.8rem;"><code style="background: #f8fafc; padding: 0.15rem 0.4rem; border-radius: 4px;">Pin 12 / Pin 13</code></td>
+						<td style="padding: 0.7rem 0.8rem;">Dodatni / pomoćni moduli (karoserija, klima, upravljanje)</td>
+						<td style="padding: 0.7rem 0.8rem; color: #475569;">Krajnji položaj prekidača za dodatne K-Line grane zavisno od modela i godišta vozila.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<!-- Potreban materijal i izrada -->
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.75rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">3. Potrebni delovi i koraci izrade</h2>
+
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 0.8rem;">
+			<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem;">
+				<h3 style="color: #0f172a; margin: 0 0 0.5rem 0; font-size: 1.02rem;">🧰 Materijal i alat</h3>
+				<ul style="color: #334155; font-size: 0.9rem; line-height: 1.65; margin: 0; padding-left: 1.1rem;">
+					<li>KKL dijagnostički kabl sa <strong>FT232RL</strong> čipom</li>
+					<li>Kompaktni <strong>4-položajni rotacioni/klizni prekidač</strong></li>
+					<li>Tanke fleksibilne žice (silikonske ili PTFE) i termoskupljajući bužir</li>
+					<li>Lemilica, kalaj sa fluksom, unimer (multimetar) i pinceta</li>
+				</ul>
+			</div>
+
+			<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem;">
+				<h3 style="color: #0f172a; margin: 0 0 0.5rem 0; font-size: 1.02rem;">🔧 Postupak prepravke</h3>
+				<ol style="color: #334155; font-size: 0.9rem; line-height: 1.65; margin: 0; padding-left: 1.2rem;">
+					<li>Pažljivo otvori OBD-II kućište i proveri postojeće spojeve na pinovima 4, 5, 7 i 16.</li>
+					<li>Odvoji liniju koja vodi ka željenim pinovima (1/9, 3, 7, 12/13) tako da nema kratkih spojeva između susednih pinova.</li>
+					<li>Zalemi izvode sa 4 položaja prekidača i izoluj svaki spoj termoskupljajućim bužirima.</li>
+					<li>Pre sklapanja kućišta proveri kontinuitet (zujalicom na unimaru) za svaki položaj 1–4.</li>
+				</ol>
+			</div>
+		</div>
+	</section>
+
+	<!-- Testiranje, softver i najčešće greške -->
+	<section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.75rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">4. Testiranje, povezivanje sa računarom i česte greške</h2>
+		<p style="color: #334155; font-size: 0.95rem; line-height: 1.65;">
+			Prilikom testiranja na vozilu prvo se proverava napon akumulatora na OBD konektoru, zatim se bira odgovarajući položaj prekidača pre pokretanja povezivanja u dijagnostičkom programu (npr. <strong>MultiECUScan</strong>). Važno je ne menjati položaj prekidača nasumično usred aktivne komunikacije sa modulom, već pre uspostavljanja veze za taj modul.
+		</p>
+		<ul style="color: #334155; font-size: 0.94rem; line-height: 1.7; padding-left: 1.2rem; margin-bottom: 0;">
+			<li><strong>Nema komunikacije sa modulom:</strong> Proveri da li je izabran pravi položaj prekidača (Pin 7 / Pin 1-9 / Pin 3 / Pin 12-13) i da li je FTDI drajver ispravno dodeljen portu.</li>
+			<li><strong>Prekid veze pri pomeranju kabla:</strong> Najčešće ukazuje na hladan lem ili neizolovanu žicu unutar OBD-II utikača — obavezno proveri mehaničko rasterećenje kabla.</li>
+			<li><strong>Visoka latencija / kašnjenje odgovora:</strong> U podešavanjima serijskog porta u Windows / VM okruženju po potrebi smanji <em>Latency Timer</em> (npr. na 1 ms) i uskladi brzinu (baud rate) sa modulom.</li>
+		</ul>
+	</section>
+
+	<!-- Napomene za dopunu slika i buduće verzije -->
+	<section style="background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 1.35rem;">
+		<h2 style="color: #0f172a; margin-top: 0; font-size: 1.15rem;">📸 Radne beleške i planirane dopune stranice</h2>
+		<p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin: 0;">
+			Projekat je označen kao <strong>Testirano i radi</strong> na osnovu praktične upotrebe. U narednim koracima ovde mogu da se dodaju fotografije unutrašnjosti OBD-II utikača, rasporeda prekidača, kao i lista konkretnih modela vozila i upravljačkih jedinica gde je svaki položaj proveren u praksi.
+		</p>
+	</section>
+</Layout>
