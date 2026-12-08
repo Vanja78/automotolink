@@ -1,0 +1,466 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div style="margin-bottom: 2rem;">
+		<span style="display: inline-block; background: #e0e7ff; color: #0660f0; font-size: 0.78rem; font-weight: bold; padding: 0.22rem 0.55rem; border-radius: 4px; margin-bottom: 0.5rem;">POLOVNA VOZILA • PRODAJA • SAMO .WEBP SLIKE</span>
+		<h1 style="font-size: 2.15rem; color: #0f172a; margin: 0 0 0.5rem 0;">🚗 Polovna vozila za prodaju</h1>
+		<p style="color: #334155; font-size: 0.96rem; line-height: 1.55; margin: 0;">
+			Pregled polovnih vozila iz ponude i brz radionički unos novih vozila pod šifrom, sa najmanje 10 mesta za fotografije (isključivo <strong>.webp</strong> format) i detaljnim opisom.
+		</p>
+	</div>
+
+	<!-- Forma za unos novog polovnog vozila (zaštićena šifrom) -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0660f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">➕ Dodaj polovno vozilo u ponudu (potrebna šifra)</h2>
+		<p style="color: #475569; font-size: 0.9rem; margin-bottom: 1rem;">
+			Popuni podatke o vozilu, unesi opis i izaberi <strong>.webp</strong> fotografije u slobodnim poljima (ukupno <strong>10 mesta</strong> za slike). Svako polje prihvata isključivo <code>.webp</code> fajlove.
+		</p>
+
+		<form id="sale-vehicle-form" style="display: flex; flex-direction: column; gap: 1rem;">
+			<!-- Osnovni podaci o vozilu -->
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem;">
+				<div>
+					<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Vozilo (marka i model) *</label>
+					<input id="sv-title" type="text" required placeholder="npr. Lancia Lybra 2.0 20V LX" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				</div>
+				<div>
+					<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Godište *</label>
+					<input id="sv-year" type="number" required min="1950" max="2030" placeholder="npr. 2003" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				</div>
+				<div>
+					<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Cena *</label>
+					<input id="sv-price" type="text" required placeholder="npr. 2.450 €" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				</div>
+				<div>
+					<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Kilometraža *</label>
+					<input id="sv-mileage" type="text" required placeholder="npr. 248.000 km" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				</div>
+			</div>
+
+			<!-- Dodatni tehnički podaci -->
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem;">
+				<div>
+					<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Gorivo / Pogon</label>
+					<input id="sv-fuel" type="text" placeholder="npr. Benzinski / LPG" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				</div>
+				<div>
+					<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Menjač</label>
+					<input id="sv-gearbox" type="text" placeholder="npr. Manuelni 5 brzina" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				</div>
+				<div>
+					<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Motor / Snaga</label>
+					<input id="sv-engine" type="text" placeholder="npr. 2.0 20V, 110 kW (150 KS)" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				</div>
+				<div>
+					<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Šifra za unos *</label>
+					<input id="sv-pin" type="password" required placeholder="Unesite šifru" style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.6rem; border-radius: 4px;" />
+				</div>
+			</div>
+
+			<!-- Opis vozila -->
+			<div>
+				<label style="display: block; font-size: 0.84rem; color: #334155; font-weight: bold; margin-bottom: 0.3rem;">Opis vozila *</label>
+				<textarea id="sv-desc" required placeholder="Detaljan opis stanja vozila, mehanike, limarije, enterijera, servisa i opreme..." style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.65rem; border-radius: 4px; height: 95px;"></textarea>
+			</div>
+
+			<!-- 10 slobodnih mesta za slike - SAMO .webp -->
+			<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem;">
+				<h3 style="color: #0f172a; margin: 0 0 0.3rem 0; font-size: 1.05rem;">🖼️ Slobodna mesta za fotografije (10 slotova — isključivo .webp)</h3>
+				<p style="color: #64748b; font-size: 0.84rem; margin: 0 0 0.9rem 0;">
+					Svako polje prima samo fajlove sa ekstenzijom <code>.webp</code>. Ostavi prazno mesta za koja trenutno nemaš sliku.
+				</p>
+
+				<div id="webp-slots-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem;">
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #1 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="1" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #2 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="2" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #3 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="3" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #4 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="4" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #5 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="5" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #6 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="6" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #7 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="7" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #8 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="8" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #9 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="9" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+
+					<div class="webp-slot-box" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem;">
+						<label style="display: block; font-size: 0.8rem; font-weight: bold; color: #0f172a; margin-bottom: 0.3rem;">Slika #10 (.webp)</label>
+						<input type="file" accept=".webp,image/webp" class="webp-file-input" data-slot="10" style="width: 100%; font-size: 0.78rem;" />
+						<div class="webp-slot-status" style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Slobodno mesto</div>
+					</div>
+				</div>
+			</div>
+
+			<div style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
+				<button type="submit" style="background: #0660f0; color: #ffffff; font-weight: bold; border: none; padding: 0.7rem 1.35rem; border-radius: 4px; cursor: pointer;">
+					Objavi vozilo u ponudi
+				</button>
+				<span id="sv-feedback" style="font-size: 0.88rem; color: #334155;"></span>
+			</div>
+		</form>
+	</section>
+
+	<!-- Lista polovnih vozila za prodaju -->
+	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">📋 Aktuelna ponuda polovnih vozila</h2>
+		<p style="color: #475569; font-size: 0.9rem; margin-bottom: 1.2rem;">
+			Kliknite na bilo koju <strong>.webp</strong> fotografiju da je uvećate. Za brisanje unetog vozila sa liste potrebna je šifra.
+		</p>
+		<div id="sale-vehicles-list" style="display: flex; flex-direction: column; gap: 1.4rem;"></div>
+	</section>
+
+	<!-- Lightbox za uvećanje fotografije -->
+	<div id="sale-lightbox" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.92); z-index: 999; align-items: center; justify-content: center; padding: 1.5rem;">
+		<div style="max-width: 1000px; width: 100%; text-align: center;">
+			<img id="sale-lightbox-img" src="" alt="Uvećana fotografija vozila" style="max-width: 100%; max-height: 82vh; border-radius: 6px; border: 2px solid #ffffff;" />
+			<p id="sale-lightbox-cap" style="color: #ffffff; margin: 0.7rem 0; font-size: 0.95rem;"></p>
+			<button id="sale-lightbox-close" type="button" style="background: #ff0404; color: #ffffff; font-weight: bold; border: none; padding: 0.55rem 1.2rem; border-radius: 4px; cursor: pointer;">✕ Zatvori</button>
+		</div>
+	</div>
+
+	<script is:inline>
+		(function() {
+			var STORAGE_KEY = 'automotolink_used_cars_sale_v1';
+			var ADMIN_PIN = '1978';
+			var TOTAL_SLOTS = 10;
+
+			var formEl = document.getElementById('sale-vehicle-form');
+			var listEl = document.getElementById('sale-vehicles-list');
+			var feedbackEl = document.getElementById('sv-feedback');
+
+			var lightboxEl = document.getElementById('sale-lightbox');
+			var lbImgEl = document.getElementById('sale-lightbox-img');
+			var lbCapEl = document.getElementById('sale-lightbox-cap');
+			var lbCloseEl = document.getElementById('sale-lightbox-close');
+
+			var selectedWebpMap = {};
+
+			function esc(s) {
+				return String(s || '')
+					.replace(/&/g, '&amp;')
+					.replace(/</g, '&lt;')
+					.replace(/>/g, '&gt;')
+					.replace(/"/g, '&quot;');
+			}
+
+			function isWebpFile(file) {
+				if (!file) return false;
+				var nameOk = /\.webp$/i.test(file.name || '');
+				var typeOk = (file.type || '').toLowerCase() === 'image/webp';
+				return nameOk && typeOk;
+			}
+
+			function readFileAsDataUrl(file) {
+				return new Promise(function(resolve, reject) {
+					var reader = new FileReader();
+					reader.onload = function() { resolve(reader.result); };
+					reader.onerror = function() { reject(new Error('Greška pri čitanju fajla.')); };
+					reader.readAsDataURL(file);
+				});
+			}
+
+			document.querySelectorAll('.webp-file-input').forEach(function(input) {
+				var slotNum = Number(input.getAttribute('data-slot'));
+				var statusEl = input.parentElement ? input.parentElement.querySelector('.webp-slot-status') : null;
+
+				input.addEventListener('change', async function() {
+					var file = input.files && input.files[0];
+					if (!file) {
+						delete selectedWebpMap[slotNum];
+						if (statusEl) {
+							statusEl.textContent = 'Slobodno mesto';
+							statusEl.style.color = '#64748b';
+						}
+						return;
+					}
+
+					if (!isWebpFile(file)) {
+						input.value = '';
+						delete selectedWebpMap[slotNum];
+						if (statusEl) {
+							statusEl.textContent = 'Dozvoljen je samo .webp format!';
+							statusEl.style.color = '#b91c1c';
+						}
+						return;
+					}
+
+					try {
+						var dataUrl = await readFileAsDataUrl(file);
+						selectedWebpMap[slotNum] = {
+							slot: slotNum,
+							name: file.name,
+							src: dataUrl
+						};
+						if (statusEl) {
+							statusEl.textContent = 'Učitano: ' + file.name;
+							statusEl.style.color = '#166534';
+						}
+					} catch (err) {
+						input.value = '';
+						delete selectedWebpMap[slotNum];
+						if (statusEl) {
+							statusEl.textContent = 'Greška pri učitavanju .webp fajla.';
+							statusEl.style.color = '#b91c1c';
+						}
+					}
+				});
+			});
+
+			function resetWebpSlots() {
+				selectedWebpMap = {};
+				document.querySelectorAll('.webp-file-input').forEach(function(input) {
+					input.value = '';
+					var statusEl = input.parentElement ? input.parentElement.querySelector('.webp-slot-status') : null;
+					if (statusEl) {
+						statusEl.textContent = 'Slobodno mesto';
+						statusEl.style.color = '#64748b';
+					}
+				});
+			}
+
+			function loadVehicles() {
+				try {
+					return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+				} catch (e) {
+					return [];
+				}
+			}
+
+			function saveVehicles(items) {
+				try {
+					localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+					return true;
+				} catch (e) {
+					return false;
+				}
+			}
+
+			function openLightbox(src, caption) {
+				lbImgEl.src = src;
+				lbCapEl.textContent = caption;
+				lightboxEl.style.display = 'flex';
+			}
+
+			if (lbCloseEl) {
+				lbCloseEl.onclick = function() {
+					lightboxEl.style.display = 'none';
+					lbImgEl.src = '';
+				};
+			}
+			if (lightboxEl) {
+				lightboxEl.onclick = function(e) {
+					if (e.target === lightboxEl) {
+						lightboxEl.style.display = 'none';
+						lbImgEl.src = '';
+					}
+				};
+			}
+
+			function renderVehicles() {
+				if (!listEl) return;
+				var items = loadVehicles();
+				listEl.innerHTML = '';
+
+				if (!items.length) {
+					listEl.innerHTML = '<div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 1.1rem; color: #64748b; font-size: 0.92rem;">Trenutno nema unetih polovnih vozila u listi. Koristi formu iznad da dodaš vozilo sa .webp slikama.</div>';
+					return;
+				}
+
+				items.forEach(function(car) {
+					var card = document.createElement('article');
+					card.style.cssText = 'background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.2rem;';
+
+					var photosHtml = '';
+					var carPhotos = Array.isArray(car.photos) ? car.photos : [];
+					for (var i = 1; i <= TOTAL_SLOTS; i++) {
+						var p = carPhotos.find(function(item) { return Number(item.slot) === i; });
+						if (p && p.src) {
+							photosHtml +=
+								'<figure class="sale-photo-item" style="margin: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">' +
+									'<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">' +
+										'<img src="' + esc(p.src) + '" alt="' + esc(car.title) + ' - Slika #' + i + '" loading="lazy" decoding="async" data-cap="' + esc(car.title + ' — Slika #' + i + ' (' + (p.name || 'webp') + ')') + '" class="sale-zoom-img" style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;" />' +
+									'</div>' +
+									'<figcaption style="padding: 0.35rem 0.5rem; font-size: 0.75rem; color: #334155;">Slika #' + i + '</figcaption>' +
+								'</figure>';
+						} else {
+							photosHtml +=
+								'<div style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 6px; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; color: #94a3b8; font-size: 0.75rem;">' +
+									'Slika #' + i + '<br>Slobodno mesto (.webp)' +
+								'</div>';
+						}
+					}
+
+					card.innerHTML =
+						'<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.7rem; margin-bottom: 0.85rem;">' +
+							'<div>' +
+								'<h3 style="color: #0660f0; margin: 0; font-size: 1.2rem;">' + esc(car.title) + ' <span style="color: #475569; font-size: 0.95rem; font-weight: normal;">(' + esc(car.year) + '.)</span></h3>' +
+							'</div>' +
+							'<span style="background: #dcfce7; color: #166534; font-weight: bold; font-size: 1rem; padding: 0.25rem 0.65rem; border-radius: 5px;">' + esc(car.price) + '</span>' +
+						'</div>' +
+
+						'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.55rem; margin-bottom: 0.9rem; font-size: 0.88rem; color: #334155;">' +
+							'<div><strong>Kilometraža:</strong> ' + esc(car.mileage) + '</div>' +
+							'<div><strong>Gorivo:</strong> ' + esc(car.fuel || '—') + '</div>' +
+							'<div><strong>Menjač:</strong> ' + esc(car.gearbox || '—') + '</div>' +
+							'<div><strong>Motor/Snaga:</strong> ' + esc(car.engine || '—') + '</div>' +
+						'</div>' +
+
+						'<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.85rem; margin-bottom: 1rem;">' +
+							'<strong style="display: block; color: #0f172a; font-size: 0.88rem; margin-bottom: 0.3rem;">Opis vozila:</strong>' +
+							'<p style="margin: 0; color: #334155; font-size: 0.92rem; line-height: 1.55; white-space: pre-line;">' + esc(car.description) + '</p>' +
+						'</div>' +
+
+						'<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 0.65rem; margin-bottom: 1rem;">' +
+							photosHtml +
+						'</div>' +
+
+						'<div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding-top: 0.65rem; border-top: 1px solid #e2e8f0;">' +
+							'<input type="password" class="car-del-pin" placeholder="Šifra za brisanje" style="width: 150px; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.42rem 0.55rem; border-radius: 4px; font-size: 0.84rem;" />' +
+							'<button type="button" class="car-del-btn" style="background: #fee2e2; color: #b91c1c; font-weight: bold; border: 1px solid #fca5a5; padding: 0.45rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.82rem;">Obriši oglas</button>' +
+						'</div>';
+
+					card.querySelectorAll('.sale-zoom-img').forEach(function(imgEl) {
+						imgEl.onclick = function() {
+							openLightbox(imgEl.src, imgEl.getAttribute('data-cap') || imgEl.alt);
+						};
+					});
+
+					var delBtn = card.querySelector('.car-del-btn');
+					var delPin = card.querySelector('.car-del-pin');
+					delBtn.onclick = function() {
+						if (delPin.value !== ADMIN_PIN) {
+							alert('Pogrešna šifra za brisanje oglasa.');
+							delPin.focus();
+							return;
+						}
+						var nextList = loadVehicles().filter(function(entry) {
+							return entry.id !== car.id;
+						});
+						saveVehicles(nextList);
+						renderVehicles();
+					};
+
+					listEl.appendChild(card);
+				});
+			}
+
+			if (formEl) {
+				formEl.onsubmit = function(e) {
+					e.preventDefault();
+					var pin = document.getElementById('sv-pin').value;
+					if (pin !== ADMIN_PIN) {
+						if (feedbackEl) {
+							feedbackEl.textContent = 'Pogrešna šifra — unos je dozvoljen samo uz ispravnu šifru.';
+							feedbackEl.style.color = '#b91c1c';
+						}
+						return;
+					}
+
+					var title = document.getElementById('sv-title').value.trim();
+					var year = document.getElementById('sv-year').value.trim();
+					var price = document.getElementById('sv-price').value.trim();
+					var mileage = document.getElementById('sv-mileage').value.trim();
+					var fuel = document.getElementById('sv-fuel').value.trim();
+					var gearbox = document.getElementById('sv-gearbox').value.trim();
+					var engine = document.getElementById('sv-engine').value.trim();
+					var description = document.getElementById('sv-desc').value.trim();
+
+					if (!title || !year || !price || !mileage || !description) {
+						if (feedbackEl) {
+							feedbackEl.textContent = 'Popunite sva obavezna polja (*) i opis vozila.';
+							feedbackEl.style.color = '#b91c1c';
+						}
+						return;
+					}
+
+					var photosArray = [];
+					for (var slot = 1; slot <= TOTAL_SLOTS; slot++) {
+						if (selectedWebpMap[slot]) {
+							photosArray.push(selectedWebpMap[slot]);
+						}
+					}
+
+					var newCar = {
+						id: String(Date.now()),
+						title: title,
+						year: year,
+						price: price,
+						mileage: mileage,
+						fuel: fuel,
+						gearbox: gearbox,
+						engine: engine,
+						description: description,
+						photos: photosArray
+					};
+
+					var current = loadVehicles();
+					current.unshift(newCar);
+					var saved = saveVehicles(current);
+
+					if (!saved) {
+						if (feedbackEl) {
+							feedbackEl.textContent = 'Nema dovoljno memorije u pregledaču za čuvanje ovoliko velikih slika — koristi manje .webp fajlove.';
+							feedbackEl.style.color = '#b91c1c';
+						}
+						return;
+					}
+
+					formEl.reset();
+					resetWebpSlots();
+					renderVehicles();
+
+					if (feedbackEl) {
+						feedbackEl.textContent = 'Vozilo "' + title + '" je dodato u ponudu (' + photosArray.length + '/10 .webp slika).';
+						feedbackEl.style.color = '#166534';
+					}
+				};
+			}
+
+			renderVehicles();
+		})();
+	</script>
+</Layout>
