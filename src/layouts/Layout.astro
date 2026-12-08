@@ -11,89 +11,35 @@ const { title = 'AutoMotoLink — Mehanika, Dijagnostika, Limarija - Lakiranje, 
 	</head>
 	<body style="margin: 0; background: #f1f5f9; color: #0f172a; font-family: system-ui, -apple-system, sans-serif;">
 		<header style="background: #ffffff; border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; z-index: 200;">
-			<div style="max-width: 1180px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+			<div style="max-width: 1240px; margin: 0 auto; padding: 0.7rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.2rem;">
 				<!-- 1. Spojeni AutoMotoLink sa vecim A, M, L u plavo-crvenoj boji -->
 				<a href="/" style="text-decoration: none; display: inline-flex; align-items: baseline; line-height: 1; white-space: nowrap;">
 					<span style="font-size: 1.75rem; font-weight: 900; color: #0660f0; letter-spacing: -0.02em;">A</span><span style="font-size: 1.15rem; font-weight: 700; color: #0f172a;">uto</span><span style="font-size: 1.75rem; font-weight: 900; color: #ff0404; letter-spacing: -0.02em;">M</span><span style="font-size: 1.15rem; font-weight: 700; color: #0f172a;">oto</span><span style="font-size: 1.75rem; font-weight: 900; color: #0660f0; letter-spacing: -0.02em;">L</span><span style="font-size: 1.15rem; font-weight: 700; color: #0f172a;">ink</span>
 				</a>
 
 				<!-- 2. Zasebna skracenica AML u sredini sa zakosenim fontom -->
-				<div style="display: inline-flex; align-items: center; justify-content: center; padding: 0.28rem 0.85rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-style: italic; font-size: 1.2rem; font-weight: 900; letter-spacing: 0.08em; white-space: nowrap;">
+				<div style="display: inline-flex; align-items: center; justify-content: center; padding: 0.22rem 0.75rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-style: italic; font-size: 1.15rem; font-weight: 900; letter-spacing: 0.08em; white-space: nowrap;">
 					<span style="color: #0660f0;">A</span><span style="color: #ff0404;">M</span><span style="color: #0660f0;">L</span>
 				</div>
 
-				<!-- 3. Padajuci meni skroz desno -->
-				<div style="position: relative;">
-					<button
-						id="nav-dropdown-btn"
-						type="button"
-						aria-expanded="false"
-						aria-controls="nav-dropdown-menu"
-						style="background: #0660f0; color: #ffffff; border: none; border-radius: 6px; padding: 0.6rem 1rem; font-weight: 700; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;"
-					>
-						<span>☰ Meni</span>
-						<span style="font-size: 0.75rem;">▾</span>
-					</button>
-
-					<nav
-						id="nav-dropdown-menu"
-						aria-label="Glavni meni"
-						style="display: none; position: absolute; right: 0; top: calc(100% + 0.5rem); min-width: 245px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14); padding: 0.45rem; z-index: 300; flex-direction: column; gap: 0.15rem;"
-					>
-						<a href="/" style="text-decoration: none; color: #0f172a; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600;">🏠 Početna strana</a>
-						<a href="/garaza" style="text-decoration: none; color: #0f172a; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600;">🛠️ Garaža & Mehanika</a>
-						<a href="/dijagnostika" style="text-decoration: none; color: #0f172a; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600;">🔌 Dijagnostika & Pinout</a>
-						<a href="/restauracija" style="text-decoration: none; color: #0f172a; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600;">🎨 Restauracija & Limarija</a>
-						<a href="/momenti-pritezanja" style="text-decoration: none; color: #0f172a; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600;">🔩 Momenti pritezanja</a>
-						<a href="/projekti" style="text-decoration: none; color: #0f172a; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600;">💡 Projekti & Inovacije</a>
-						<a href="/delovi" style="text-decoration: none; color: #0f172a; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600;">⚙️ Delovi & Oglasi</a>
-						<a href="/prodaja" style="text-decoration: none; color: #0660f0; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 700;">🚗 Prodaja vozila</a>
-						<a href="/price" style="text-decoration: none; color: #0f172a; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 600;">📖 Priče & Putopisi</a>
-						<div style="height: 1px; background: #e2e8f0; margin: 0.3rem 0.5rem;"></div>
-						<a href="https://servis-tracker.vercel.app" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: #ff0404; padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.9rem; font-weight: 700;">🔧 Servis Tracker ↗</a>
-					</nav>
-				</div>
+				<!-- 3. Non-stop otvoren meni -->
+				<nav aria-label="Glavni meni" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.65rem;">
+					<a href="/" style="text-decoration: none; color: #0f172a; padding: 0.35rem 0.5rem; border-radius: 5px; font-size: 0.88rem; font-weight: 600;">Početna</a>
+					<a href="/garaza" style="text-decoration: none; color: #0f172a; padding: 0.35rem 0.5rem; border-radius: 5px; font-size: 0.88rem; font-weight: 600;">Garaža</a>
+					<a href="/dijagnostika" style="text-decoration: none; color: #0f172a; padding: 0.35rem 0.5rem; border-radius: 5px; font-size: 0.88rem; font-weight: 600;">Dijagnostika</a>
+					<a href="/restauracija" style="text-decoration: none; color: #0f172a; padding: 0.35rem 0.5rem; border-radius: 5px; font-size: 0.88rem; font-weight: 600;">Restauracija</a>
+					<a href="/momenti-pritezanja" style="text-decoration: none; color: #0f172a; padding: 0.35rem 0.5rem; border-radius: 5px; font-size: 0.88rem; font-weight: 600;">Momenti</a>
+					<a href="/projekti" style="text-decoration: none; color: #0f172a; padding: 0.35rem 0.5rem; border-radius: 5px; font-size: 0.88rem; font-weight: 600;">Projekti</a>
+					<a href="/delovi" style="text-decoration: none; color: #0f172a; padding: 0.35rem 0.5rem; border-radius: 5px; font-size: 0.88rem; font-weight: 600;">Delovi</a>
+					<a href="/prodaja" style="text-decoration: none; color: #0660f0; padding: 0.35rem 0.55rem; border-radius: 5px; font-size: 0.88rem; font-weight: 700;">Prodaja</a>
+					<a href="/price" style="text-decoration: none; color: #0f172a; padding: 0.35rem 0.5rem; border-radius: 5px; font-size: 0.88rem; font-weight: 600;">Priče</a>
+					<a href="https://servis-tracker.vercel.app" target="_blank" rel="noopener noreferrer" style="text-decoration: none; background: #0660f0; color: #ffffff; padding: 0.35rem 0.65rem; border-radius: 5px; font-size: 0.86rem; font-weight: 700;">Servis Tracker ↗</a>
+				</nav>
 			</div>
 		</header>
 
-		<main style="max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem;">
+		<main style="max-width: 1240px; margin: 0 auto; padding: 1.5rem 1.25rem;">
 			<slot />
 		</main>
-
-		<script is:inline>
-			(function() {
-				var btn = document.getElementById('nav-dropdown-btn');
-				var menu = document.getElementById('nav-dropdown-menu');
-				if (!btn || !menu) return;
-
-				function closeMenu() {
-					menu.style.display = 'none';
-					btn.setAttribute('aria-expanded', 'false');
-				}
-
-				btn.addEventListener('click', function(e) {
-					e.stopPropagation();
-					var isOpen = menu.style.display === 'flex';
-					if (isOpen) {
-						closeMenu();
-					} else {
-						menu.style.display = 'flex';
-						btn.setAttribute('aria-expanded', 'true');
-					}
-				});
-
-				document.addEventListener('click', function(e) {
-					if (!menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
-						closeMenu();
-					}
-				});
-
-				document.addEventListener('keydown', function(e) {
-					if (e.key === 'Escape') {
-						closeMenu();
-					}
-				});
-			})();
-		</script>
 	</body>
 </html>
