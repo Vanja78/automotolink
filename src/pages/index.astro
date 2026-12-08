@@ -74,10 +74,10 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- Podsetnik za Servis po Šifri Klijenta -->
+	<!-- Provera i brza izmena statusa servisa po šifri radnog naloga -->
 	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem;">
-		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">🔑 Provera Statusa Servisa po Šifri Radnog Naloga</h2>
-		<p style="color: #475569; font-size: 0.9rem; margin-bottom: 1rem;">Unesite šifru klijenta / radnog naloga (npr. <strong>AML-101</strong>, <strong>AML-102</strong> ili <strong>AML-103</strong>) za brzi uvid u fazu radova:</p>
+		<h2 style="color: #0660f0; margin-top: 0; font-size: 1.3rem;">🔑 Provera i Ažuriranje Statusa Servisa po Šifri Radnog Naloga</h2>
+		<p style="color: #475569; font-size: 0.9rem; margin-bottom: 1rem;">Unesite šifru klijenta / radnog naloga (npr. <strong>AML-101</strong>, <strong>AML-102</strong> ili <strong>AML-103</strong>) za brzi uvid u fazu radova, ili unesite šifru majstora da ažurirate/dodate status bez diranja koda:</p>
 
 		<div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
 			<input id="client-code" type="text" placeholder="Unesite šifru naloga (npr. AML-101)" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.65rem; border-radius: 4px; flex: 1; min-width: 220px;" />
@@ -85,6 +85,22 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 
 		<div id="status-result" style="display: none; margin-top: 1.2rem; padding: 1rem; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0660f0; border-radius: 6px; color: #0f172a;"></div>
+
+		<div style="margin-top: 1.3rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem;">
+			<h3 style="color: #0f172a; margin: 0 0 0.7rem 0; font-size: 1rem;">🛠️ Brza promena statusa vozila (bez kodiranja)</h3>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.7rem;">
+				<input id="wo-code" type="text" placeholder="Šifra naloga (npr. AML-101)" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+				<input id="wo-vehicle" type="text" placeholder="Vozilo (npr. Saab 9-3 2.2 TiD)" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+				<input id="wo-stage" type="text" placeholder="Faza (npr. 80% — Limarija gotova)" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+				<input id="wo-pin" type="password" placeholder="Šifra majstora" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px;" />
+			</div>
+			<div style="display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.7rem; align-items: center;">
+				<input id="wo-note" type="text" placeholder="Napomena majstora (šta je urađeno i šta sledi)" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.55rem; border-radius: 4px; flex: 1; min-width: 240px;" />
+				<button id="save-wo-btn" type="button" style="background: #0f172a; color: #ffffff; font-weight: bold; border: none; padding: 0.6rem 1rem; border-radius: 4px; cursor: pointer;">Sačuvaj status</button>
+				<button id="delete-wo-btn" type="button" style="background: #fee2e2; color: #b91c1c; font-weight: bold; border: 1px solid #fca5a5; padding: 0.6rem 0.9rem; border-radius: 4px; cursor: pointer;">Obriši nalog</button>
+			</div>
+			<div id="wo-feedback" style="margin-top: 0.55rem; font-size: 0.85rem; color: #334155;"></div>
+		</div>
 	</section>
 
 	<!-- Rezervacija termina popravke vozila na dnu početne stranice -->
@@ -116,7 +132,11 @@ import Layout from '../layouts/Layout.astro';
 
 	<script is:inline>
 		(function() {
-			var radniNalozi = {
+			var STORAGE_KEY = 'automotolink_repair_bookings_v1';
+			var WO_STORAGE_KEY = 'automotolink_work_orders_v1';
+			var ADMIN_PIN = '1978';
+
+			var podrazumevaniNalozi = {
 				'AML-101': {
 					vozilo: 'Opel Insignia 2.0 CDTI',
 					faza: '80% — Sklapanje kartera, provera pritiska ulja i dijagnostika',
@@ -134,44 +154,6 @@ import Layout from '../layouts/Layout.astro';
 				}
 			};
 
-			var checkBtn = document.getElementById('check-status-btn');
-			if (checkBtn) {
-				checkBtn.onclick = function() {
-					var code = document.getElementById('client-code').value.trim().toUpperCase();
-					var resBox = document.getElementById('status-result');
-
-					if (!code) {
-						resBox.style.display = 'block';
-						resBox.style.borderLeftColor = '#ff0404';
-						resBox.innerHTML = '<strong style="color: #ff0404;">Unesite šifru radnog naloga!</strong>';
-						return;
-					}
-
-					var nalog = radniNalozi[code];
-					resBox.style.display = 'block';
-
-					if (nalog) {
-						resBox.style.borderLeftColor = '#0660f0';
-						resBox.innerHTML =
-							'<div style="margin-bottom: 0.4rem;"><strong style="color: #0660f0; font-size: 1.05rem;">' + code + ' — ' + nalog.vozilo + '</strong></div>' +
-							'<div style="margin-bottom: 0.4rem;"><strong>Trenutna faza:</strong> <span style="color: #ff0404; font-weight: bold;">' + nalog.faza + '</span></div>' +
-							'<div style="color: #475569; font-size: 0.9rem;"><strong>Napomena majstora:</strong> ' + nalog.napomena + '</div>';
-					} else {
-						resBox.style.borderLeftColor = '#ff0404';
-						resBox.innerHTML = '<strong style="color: #ff0404;">Šifra "' + code + '" nije pronađena.</strong> <span style="color: #475569;">Proverite broj naloga (probajte AML-101, AML-102 ili AML-103).</span>';
-					}
-				};
-			}
-
-			var STORAGE_KEY = 'automotolink_repair_bookings_v1';
-			var ADMIN_PIN = '1978';
-
-			var formEl = document.getElementById('booking-form');
-			var nameEl = document.getElementById('bk-name');
-			var vehicleEl = document.getElementById('bk-vehicle');
-			var issueEl = document.getElementById('bk-issue');
-			var listEl = document.getElementById('bookings-list');
-
 			function esc(s) {
 				return String(s || '')
 					.replace(/&/g, '&amp;')
@@ -179,6 +161,123 @@ import Layout from '../layouts/Layout.astro';
 					.replace(/>/g, '&gt;')
 					.replace(/"/g, '&quot;');
 			}
+
+			function loadWorkOrders() {
+				try {
+					var raw = localStorage.getItem(WO_STORAGE_KEY);
+					if (!raw) {
+						localStorage.setItem(WO_STORAGE_KEY, JSON.stringify(podrazumevaniNalozi));
+						return Object.assign({}, podrazumevaniNalozi);
+					}
+					return JSON.parse(raw) || {};
+				} catch (e) {
+					return Object.assign({}, podrazumevaniNalozi);
+				}
+			}
+
+			function saveWorkOrders(data) {
+				try {
+					localStorage.setItem(WO_STORAGE_KEY, JSON.stringify(data));
+				} catch (e) {}
+			}
+
+			function renderWorkOrderStatus(code) {
+				var resBox = document.getElementById('status-result');
+				if (!resBox) return;
+
+				if (!code) {
+					resBox.style.display = 'block';
+					resBox.style.borderLeftColor = '#ff0404';
+					resBox.innerHTML = '<strong style="color: #ff0404;">Unesite šifru radnog naloga!</strong>';
+					return;
+				}
+
+				var nalozi = loadWorkOrders();
+				var nalog = nalozi[code];
+				resBox.style.display = 'block';
+
+				if (nalog) {
+					resBox.style.borderLeftColor = '#0660f0';
+					resBox.innerHTML =
+						'<div style="margin-bottom: 0.4rem;"><strong style="color: #0660f0; font-size: 1.05rem;">' + esc(code) + ' — ' + esc(nalog.vozilo) + '</strong></div>' +
+						'<div style="margin-bottom: 0.4rem;"><strong>Trenutna faza:</strong> <span style="color: #ff0404; font-weight: bold;">' + esc(nalog.faza) + '</span></div>' +
+						'<div style="color: #475569; font-size: 0.9rem;"><strong>Napomena majstora:</strong> ' + esc(nalog.napomena) + '</div>';
+				} else {
+					resBox.style.borderLeftColor = '#ff0404';
+					resBox.innerHTML = '<strong style="color: #ff0404;">Šifra "' + esc(code) + '" nije pronađena.</strong> <span style="color: #475569;">Proverite broj naloga ili ga dodajte ispod.</span>';
+				}
+			}
+
+			var checkBtn = document.getElementById('check-status-btn');
+			if (checkBtn) {
+				checkBtn.onclick = function() {
+					var code = document.getElementById('client-code').value.trim().toUpperCase();
+					renderWorkOrderStatus(code);
+				};
+			}
+
+			var saveWoBtn = document.getElementById('save-wo-btn');
+			var deleteWoBtn = document.getElementById('delete-wo-btn');
+			var woFeedback = document.getElementById('wo-feedback');
+
+			if (saveWoBtn) {
+				saveWoBtn.onclick = function() {
+					var pin = document.getElementById('wo-pin').value;
+					if (pin !== ADMIN_PIN) {
+						if (woFeedback) woFeedback.innerHTML = '<span style="color: #b91c1c; font-weight: bold;">Pogrešna šifra majstora.</span>';
+						return;
+					}
+
+					var code = document.getElementById('wo-code').value.trim().toUpperCase();
+					var vehicle = document.getElementById('wo-vehicle').value.trim();
+					var stage = document.getElementById('wo-stage').value.trim();
+					var note = document.getElementById('wo-note').value.trim();
+
+					if (!code || !vehicle || !stage) {
+						if (woFeedback) woFeedback.innerHTML = '<span style="color: #b91c1c; font-weight: bold;">Unesite šifru naloga, vozilo i trenutnu fazu.</span>';
+						return;
+					}
+
+					var nalozi = loadWorkOrders();
+					nalozi[code] = {
+						vozilo: vehicle,
+						faza: stage,
+						napomena: note || 'Radovi u toku.'
+					};
+					saveWorkOrders(nalozi);
+
+					document.getElementById('client-code').value = code;
+					renderWorkOrderStatus(code);
+					if (woFeedback) woFeedback.innerHTML = '<span style="color: #166534; font-weight: bold;">Sačuvan status za nalog ' + esc(code) + '.</span>';
+				};
+			}
+
+			if (deleteWoBtn) {
+				deleteWoBtn.onclick = function() {
+					var pin = document.getElementById('wo-pin').value;
+					if (pin !== ADMIN_PIN) {
+						if (woFeedback) woFeedback.innerHTML = '<span style="color: #b91c1c; font-weight: bold;">Unesite šifru majstora za brisanje naloga.</span>';
+						return;
+					}
+
+					var code = document.getElementById('wo-code').value.trim().toUpperCase();
+					var nalozi = loadWorkOrders();
+					if (!code || !nalozi[code]) {
+						if (woFeedback) woFeedback.innerHTML = '<span style="color: #b91c1c; font-weight: bold;">Nalog nije pronađen za brisanje.</span>';
+						return;
+					}
+
+					delete nalozi[code];
+					saveWorkOrders(nalozi);
+					if (woFeedback) woFeedback.innerHTML = '<span style="color: #0f172a; font-weight: bold;">Obrisan nalog ' + esc(code) + '.</span>';
+				};
+			}
+
+			var formEl = document.getElementById('booking-form');
+			var nameEl = document.getElementById('bk-name');
+			var vehicleEl = document.getElementById('bk-vehicle');
+			var issueEl = document.getElementById('bk-issue');
+			var listEl = document.getElementById('bookings-list');
 
 			function loadBookings() {
 				try {
