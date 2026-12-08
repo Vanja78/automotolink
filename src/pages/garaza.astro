@@ -61,44 +61,38 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</div>
 
-	<!-- Sekcija 3: Momenat Pritezanja i Specifikacije -->
-	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
-		<h2 style="color: #0660f0; margin-top: 0;">🔧 Momenat Pritezanja i Specifikacije</h2>
-		<p style="color: #475569; font-size: 1rem;">Fabričke vrednosti stezanja i redosled za sklopove motora:</p>
-
-		<div style="overflow-x: auto;">
-			<table style="width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem; color: #334155;">
-				<thead>
-					<tr style="border-bottom: 2px solid #0660f0; color: #0660f0;">
-						<th style="padding: 13px;">Sklop / Deo</th>
-						<th style="padding: 13px;">Faza 1 (Nm)</th>
-						<th style="padding: 13px;">Faza 2 (Ugao)</th>
-						<th style="padding: 13px;">Napomena / Redosled</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr style="border-bottom: 1px solid #cbd5e1;">
-						<td style="padding: 13px; font-weight: bold; color: #0f172a;">Leteći ležajevi radilice</td>
-						<td style="padding: 13px;">25 Nm</td>
-						<td style="padding: 13px;">+ 60°</td>
-						<td style="padding: 13px; color: #ff0404; font-weight: bold;">Obavezno novi vijci, nauljiti navoj</td>
-					</tr>
-					<tr style="border-bottom: 1px solid #cbd5e1;">
-						<td style="padding: 13px; font-weight: bold; color: #0f172a;">Ležeći ležajevi (Glavni)</td>
-						<td style="padding: 13px;">50 Nm</td>
-						<td style="padding: 13px;">+ 45° + 15°</td>
-						<td style="padding: 13px; color: #334155;">Stezanje od sredine ka spolja</td>
-					</tr>
-					<tr>
-						<td style="padding: 13px; font-weight: bold; color: #0f172a;">Glava motora</td>
-						<td style="padding: 13px;">30 Nm</td>
-						<td style="padding: 13px;">+ 90° + 90°</td>
-						<td style="padding: 13px; color: #334155;">Unakrsno pritezanje u 4 prolaza</td>
-					</tr>
-				</tbody>
-			</table>
+	<!-- Prozor: Momenti pritezanja i specifikacije -->
+<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0660f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+	<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
+		<div style="max-width: 780px;">
+			<h2 style="color: #0660f0; margin: 0 0 0.4rem 0; font-size: 1.35rem;">🔩 Momenti pritezanja i specifikacije</h2>
+			<p style="color: #334155; font-size: 0.95rem; line-height: 1.55; margin: 0;">
+				Pravilno zatezanje šrafova i matica u njutn-metrima (<strong>Nm</strong>), uz poštovanje redosleda, ugla zatezanja (<strong>°</strong>) i zamene rasteznih (TTY) šrafova, sprečava pucanje navoja, krivljenje glave motora, curenje ulja/rashladne tečnosti i popuštanje točkova ili trapova.
+			</p>
 		</div>
-	</section>
+		<a
+			href="/momenti-pritezanja"
+			style="display: inline-block; background: #0660f0; color: #ffffff; text-decoration: none; font-weight: bold; padding: 0.7rem 1.2rem; border-radius: 6px; white-space: nowrap;"
+		>
+			📘 Otvori pune specifikacije i procedure →
+		</a>
+	</div>
+
+	<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin-top: 1rem;">
+		<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.9rem;">
+			<strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">🚗 Putnička vozila i limuzine</strong>
+			<span style="color: #475569; font-size: 0.88rem;">Glave motora, ležajevi radilice i klipnjača, zamajac, karter, točkovi i trap — uključujući primere iz radionice (Lancia Lybra, Saab 9-3, Opel Insignia).</span>
+		</div>
+		<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.9rem;">
+			<strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">⛽ Tipovi motora i pogona</strong>
+			<span style="color: #475569; font-size: 0.88rem;">Benzinski, dizel i LPG motori, aluminijumski i liveni blokovi, suvi i podmazani navoji, kao i kombinacije Nm + stepeni (torque-to-yield).</span>
+		</div>
+		<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.9rem;">
+			<strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">🚛 Teretni i radionički sklopovi</strong>
+			<span style="color: #475569; font-size: 0.88rem;">Visoke sile pritezanja na glavčinama, vešanju i pogonskim sklopovima uz obavezne postupke predzatezanja, popuštanja i finalnog zatezanja.</span>
+		</div>
+	</div>
+</section>
 
 	<!-- Sekcija 4: Baza fluida i kapaciteta (ulja, menjač, antifriz) -->
 	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
