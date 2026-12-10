@@ -9,7 +9,7 @@ const { title = 'AutoMotoLink — Mehanika, Dijagnostika, Limarija - Lakiranje, 
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{title}</title>
 	</head>
-	<body style="margin: 0; background: #f1f5f9; color: #0f172a; font-family: system-ui, -apple-system, sans-serif;">
+	<body style="margin: 0; background: #f1f5f9; color: #0f172a; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; display: flex; flex-direction: column;">
 		<header style="background: #ffffff; border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; z-index: 200;">
 			<div style="max-width: 1240px; margin: 0 auto; padding: 0.7rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.2rem;">
 				<!-- 1. Spojeni AutoMotoLink sa vecim A, M, L u plavo-crvenoj boji -->
@@ -38,8 +38,30 @@ const { title = 'AutoMotoLink — Mehanika, Dijagnostika, Limarija - Lakiranje, 
 			</div>
 		</header>
 
-		<main style="max-width: 1240px; margin: 0 auto; padding: 1.5rem 1.25rem;">
+		<main style="flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 1.5rem 1.25rem; box-sizing: border-box;">
 			<slot />
 		</main>
+
+		<footer style="background: #ffffff; border-top: 1px solid #cbd5e1; margin-top: 3rem;">
+			<div style="max-width: 1240px; margin: 0 auto; padding: 1.4rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+				<div>
+					<div style="font-weight: 800; color: #0f172a; font-size: 1rem;">
+						<span style="color: #0660f0;">A</span>uto<span style="color: #ff0404;">M</span>oto<span style="color: #0660f0;">L</span>ink — Radionički Portal
+					</div>
+					<div style="color: #475569; font-size: 0.85rem; margin-top: 0.2rem;">
+						Mehanika, dijagnostika, limarija - lakiranje, restauracija, projekti i putopisi.
+					</div>
+				</div>
+
+				<div style="display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.88rem; font-weight: 600;">
+					<a href="/" style="text-decoration: none; color: #0f172a;">Početna</a>
+					<a href="/garaza" style="text-decoration: none; color: #0f172a;">Garaža</a>
+					<a href="/dijagnostika" style="text-decoration: none; color: #0f172a;">Dijagnostika</a>
+					<a href="/restauracija" style="text-decoration: none; color: #0f172a;">Restauracija</a>
+					<a href="/prodaja" style="text-decoration: none; color: #0660f0;">Prodaja</a>
+					<a href="https://servis-tracker.vercel.app" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: #ff0404;">Servis Tracker ↗</a>
+				</div>
+			</div>
+		</footer>
 	</body>
 </html>
