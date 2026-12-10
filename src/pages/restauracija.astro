@@ -2,19 +2,32 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout>
+<Layout title="Restauracija, Limarija i Farbanje — AutoMotoLink">
 	<div style="margin-bottom: 2rem;">
 		<h1 style="font-size: 2.2rem; color: #0660f0; margin-bottom: 0.5rem;">🎨 Restauracija, Limarija i Farbanje</h1>
 		<p style="color: #334155;">Praćenje faza obnove vozila (0%–100%), antikorozivna zaštita, šifre boja i proračun farbarskog materijala.</p>
 	</div>
 
-	<!-- Galerija po vozilima: Dolazak -> Radovi -> Gotova restauracija -->
+	<!-- Galerija po vozilima: Dolazak -> Radovi -> Gotova restauracija + tekst i veza na punu galeriju -->
 	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0660f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
-		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.8rem; margin-bottom: 1.2rem;">
-			<div>
-				<span style="display: inline-block; background: #e0e7ff; color: #0660f0; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">VOZILO #1</span>
-				<h2 style="color: #0f172a; margin: 0.3rem 0 0 0; font-size: 1.3rem;">🚘 Projekat Restauracije — Vozilo #1</h2>
+		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.2rem;">
+			<div style="max-width: 780px;">
+				<span style="display: inline-block; background: #e0e7ff; color: #0660f0; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">VOZILO #1 • FOTO DOKUMENTACIJA</span>
+				<h2 style="color: #0f172a; margin: 0.35rem 0 0.45rem 0; font-size: 1.3rem;">🚘 Projekat Restauracije — Vozilo #1</h2>
+				<p style="color: #334155; font-size: 0.94rem; line-height: 1.6; margin: 0 0 0.5rem 0;">
+					Restauracija vozila zahteva čistu osnovu pre bilo kakvog estetskog završetka: prvo se sagledava zatečeno stanje karoserije i spojeva, zatim se uklanja korozija i stara podloga, a tek onda slede limarski zahvati, zaštita i lakiranje.
+				</p>
+				<p style="color: #475569; font-size: 0.88rem; line-height: 1.55; margin: 0;">
+					Otvori punu galeriju restauracije gde ispod svake slike stoji kratko uputstvo (1–2 rečenice) šta je urađeno i šta je prikazano na snimku.
+				</p>
 			</div>
+
+			<a
+				href="/restauracija-galerija"
+				style="display: inline-block; background: #0660f0; color: #ffffff; text-decoration: none; font-weight: bold; padding: 0.7rem 1.15rem; border-radius: 6px; white-space: nowrap;"
+			>
+				📸 Otvori galeriju sa uputstvima →
+			</a>
 		</div>
 
 		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
@@ -174,6 +187,15 @@ import Layout from '../layouts/Layout.astro';
 					Slike završenog vozila ubacujemo ovde.
 				</div>
 			</div>
+		</div>
+
+		<div style="margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+			<span style="color: #475569; font-size: 0.88rem;">
+				Za detaljan pregled svake fotografije uz kratko uputstvo (1–2 rečenice) ispod slike, otvori galeriju:
+			</span>
+			<a href="/restauracija-galerija" style="color: #0660f0; font-weight: bold; text-decoration: none; font-size: 0.9rem;">
+				Otvori galeriju restauracije →
+			</a>
 		</div>
 	</section>
 
