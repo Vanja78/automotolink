@@ -8,194 +8,44 @@ import Layout from '../layouts/Layout.astro';
 		<p style="color: #334155;">Praćenje faza obnove vozila (0%–100%), antikorozivna zaštita, šifre boja i proračun farbarskog materijala.</p>
 	</div>
 
-	<!-- Galerija po vozilima: Dolazak -> Radovi -> Gotova restauracija + tekst i veza na punu galeriju -->
+	<!-- Jedna slika + tekst o restauraciji i poveznica ka galeriji -->
 	<section style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0660f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
-		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.2rem;">
-			<div style="max-width: 780px;">
-				<span style="display: inline-block; background: #e0e7ff; color: #0660f0; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px;">VOZILO #1 • FOTO DOKUMENTACIJA</span>
-				<h2 style="color: #0f172a; margin: 0.35rem 0 0.45rem 0; font-size: 1.3rem;">🚘 Projekat Restauracije — Vozilo #1</h2>
-				<p style="color: #334155; font-size: 0.94rem; line-height: 1.6; margin: 0 0 0.5rem 0;">
-					Restauracija vozila zahteva čistu osnovu pre bilo kakvog estetskog završetka: prvo se sagledava zatečeno stanje karoserije i spojeva, zatim se uklanja korozija i stara podloga, a tek onda slede limarski zahvati, zaštita i lakiranje.
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: center;">
+			<figure style="margin: 0; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
+				<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
+					<img
+						src="/slike/restauracija/auto-1/dolazak-1.webp"
+						alt="Pregled restauracije vozila — početni kadar"
+						loading="lazy"
+						decoding="async"
+						style="width: 100%; height: 100%; object-fit: cover; display: block;"
+						onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+					/>
+					<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.6rem; font-size: 0.8rem; color: #64748b;">
+						Nema fajla:<br>/slike/restauracija/auto-1/dolazak-1.webp
+					</div>
+				</div>
+				<figcaption style="padding: 0.55rem 0.7rem; font-size: 0.82rem; color: #475569;">
+					Početni kadar iz tokova restauracije — detaljna foto-evidencija nalazi se u galeriji.
+				</figcaption>
+			</figure>
+
+			<div>
+				<span style="display: inline-block; background: #e0e7ff; color: #0660f0; font-size: 0.75rem; font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 4px; margin-bottom: 0.5rem;">RADIONIČKI OSVRT • RESTAURACIJA</span>
+				<h2 style="color: #0f172a; margin: 0 0 0.6rem 0; font-size: 1.3rem;">🚘 Kako izgleda pravi tok restauracije</h2>
+				<p style="color: #334155; font-size: 0.94rem; line-height: 1.6; margin: 0 0 0.7rem 0;">
+					Svaka dobra restauracija kreće od poštenog pregleda zatečenog stanja — ispod lepog sloja često se kriju načete ivice, stara improvizovana krpljenja i vlaga u spojevima. Zato prvo ide čišćenje i defektaža, zatim precizna limarija i zaštitne podloge, a tek onda ravnanje i lakiranje.
 				</p>
-				<p style="color: #475569; font-size: 0.88rem; line-height: 1.55; margin: 0;">
-					Otvori punu galeriju restauracije gde ispod svake slike stoji kratko uputstvo (1–2 rečenice) šta je urađeno i šta je prikazano na snimku.
+				<p style="color: #475569; font-size: 0.9rem; line-height: 1.55; margin: 0 0 1.1rem 0;">
+					Sve slike po koracima, sa kratkim uputstvima od jedne do dve rečenice šta je urađeno i šta se vidi na svakoj fotografiji, otvorene su u posebnoj galeriji.
 				</p>
+				<a
+					href="/restauracija-galerija"
+					style="display: inline-block; background: #0660f0; color: #ffffff; text-decoration: none; font-weight: bold; padding: 0.65rem 1.15rem; border-radius: 6px;"
+				>
+					📸 Otvori galeriju restauracije →
+				</a>
 			</div>
-
-			<a
-				href="/restauracija-galerija"
-				style="display: inline-block; background: #0660f0; color: #ffffff; text-decoration: none; font-weight: bold; padding: 0.7rem 1.15rem; border-radius: 6px; white-space: nowrap;"
-			>
-				📸 Otvori galeriju sa uputstvima →
-			</a>
-		</div>
-
-		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
-			<!-- Kolona 1: Dolazak vozila -->
-			<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.9rem;">
-				<h3 style="color: #ff0404; margin: 0 0 0.7rem 0; font-size: 0.98rem;">1. 📸 Dolazak vozila</h3>
-				<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 0.65rem;">
-
-					<!-- Slika 1 - Dolazak -->
-					<figure class="photo-card" style="margin: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
-						<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
-							<img
-								src="/slike/restauracija/auto-1/dolazak-1.webp"
-								alt="Dolazak vozila - slika 1"
-								loading="lazy"
-								decoding="async"
-								class="zoomable-img"
-								style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;"
-								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-							/>
-							<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; font-size: 0.7rem; color: #64748b;">
-								Nema fajla:<br>dolazak-1.webp
-							</div>
-						</div>
-						<figcaption style="padding: 0.4rem 0.5rem; font-size: 0.76rem; color: #334155;">Dolazak #1</figcaption>
-					</figure>
-
-					<!-- Slika 2 - Dolazak -->
-					<figure class="photo-card" style="margin: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
-						<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
-							<img
-								src="/slike/restauracija/auto-1/dolazak-2.webp"
-								alt="Dolazak vozila - slika 2"
-								loading="lazy"
-								decoding="async"
-								class="zoomable-img"
-								style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;"
-								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-							/>
-							<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; font-size: 0.7rem; color: #64748b;">
-								Nema fajla:<br>dolazak-2.webp
-							</div>
-						</div>
-						<figcaption style="padding: 0.4rem 0.5rem; font-size: 0.76rem; color: #334155;">Dolazak #2</figcaption>
-					</figure>
-
-					<!-- Slika 3 - Dolazak -->
-					<figure class="photo-card" style="margin: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
-						<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
-							<img
-								src="/slike/restauracija/auto-1/dolazak-3.webp"
-								alt="Dolazak vozila - slika 3"
-								loading="lazy"
-								decoding="async"
-								class="zoomable-img"
-								style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;"
-								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-							/>
-							<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; font-size: 0.7rem; color: #64748b;">
-								Nema fajla:<br>dolazak-3.webp
-							</div>
-						</div>
-						<figcaption style="padding: 0.4rem 0.5rem; font-size: 0.76rem; color: #334155;">Dolazak #3</figcaption>
-					</figure>
-
-					<!-- Nova slika - Dolazak #4 -->
-					<figure class="photo-card" style="margin: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
-						<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
-							<img
-								src="/slike/IMG_20220730_083350489.webp"
-								alt="Dolazak vozila - IMG_20220730_083350489"
-								loading="lazy"
-								decoding="async"
-								class="zoomable-img"
-								style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;"
-								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-							/>
-							<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; font-size: 0.7rem; color: #64748b;">
-								Nema fajla:<br>IMG_20220730_083350489.webp
-							</div>
-						</div>
-						<figcaption style="padding: 0.4rem 0.5rem; font-size: 0.76rem; color: #334155;">Dolazak #4</figcaption>
-					</figure>
-
-					<!-- Nova slika - Dolazak #5 -->
-					<figure class="photo-card" style="margin: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
-						<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
-							<img
-								src="/slike/IMG_20220730_083401341.webp"
-								alt="Dolazak vozila - IMG_20220730_083401341"
-								loading="lazy"
-								decoding="async"
-								class="zoomable-img"
-								style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;"
-								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-							/>
-							<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; font-size: 0.7rem; color: #64748b;">
-								Nema fajla:<br>IMG_20220730_083401341.webp
-							</div>
-						</div>
-						<figcaption style="padding: 0.4rem 0.5rem; font-size: 0.76rem; color: #334155;">Dolazak #5</figcaption>
-					</figure>
-
-					<!-- Nova slika - Dolazak #6 -->
-					<figure class="photo-card" style="margin: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
-						<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
-							<img
-								src="/slike/IMG_20220730_083408819.webp"
-								alt="Dolazak vozila - IMG_20220730_083408819"
-								loading="lazy"
-								decoding="async"
-								class="zoomable-img"
-								style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;"
-								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-							/>
-							<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; font-size: 0.7rem; color: #64748b;">
-								Nema fajla:<br>IMG_20220730_083408819.webp
-							</div>
-						</div>
-						<figcaption style="padding: 0.4rem 0.5rem; font-size: 0.76rem; color: #334155;">Dolazak #6</figcaption>
-					</figure>
-
-					<!-- Nova slika - Dolazak #7 -->
-					<figure class="photo-card" style="margin: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
-						<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
-							<img
-								src="/slike/IMG_20220730_083413123.webp"
-								alt="Dolazak vozila - IMG_20220730_083413123"
-								loading="lazy"
-								decoding="async"
-								class="zoomable-img"
-								style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;"
-								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-							/>
-							<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.4rem; font-size: 0.7rem; color: #64748b;">
-								Nema fajla:<br>IMG_20220730_083413123.webp
-							</div>
-						</div>
-						<figcaption style="padding: 0.4rem 0.5rem; font-size: 0.76rem; color: #334155;">Dolazak #7</figcaption>
-					</figure>
-
-				</div>
-			</div>
-
-			<!-- Kolona 2: Tok radova -->
-			<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.9rem;">
-				<h3 style="color: #0660f0; margin: 0 0 0.7rem 0; font-size: 0.98rem;">2. 🔧 Tok radova</h3>
-				<div style="color: #64748b; font-size: 0.82rem; padding: 1.2rem 0.5rem; text-align: center; border: 1px dashed #cbd5e1; border-radius: 4px;">
-					Sledeće slike radova ubacujemo ovde.
-				</div>
-			</div>
-
-			<!-- Kolona 3: Gotova restauracija -->
-			<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.9rem;">
-				<h3 style="color: #10b981; margin: 0 0 0.7rem 0; font-size: 0.98rem;">3. ✨ Gotova restauracija</h3>
-				<div style="color: #64748b; font-size: 0.82rem; padding: 1.2rem 0.5rem; text-align: center; border: 1px dashed #cbd5e1; border-radius: 4px;">
-					Slike završenog vozila ubacujemo ovde.
-				</div>
-			</div>
-		</div>
-
-		<div style="margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
-			<span style="color: #475569; font-size: 0.88rem;">
-				Za detaljan pregled svake fotografije uz kratko uputstvo (1–2 rečenice) ispod slike, otvori galeriju:
-			</span>
-			<a href="/restauracija-galerija" style="color: #0660f0; font-weight: bold; text-decoration: none; font-size: 0.9rem;">
-				Otvori galeriju restauracije →
-			</a>
 		</div>
 	</section>
 
@@ -335,40 +185,7 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- Lightbox modal za uvećanje slike na klik -->
-	<div id="img-lightbox" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 999; align-items: center; justify-content: center; padding: 1.5rem;">
-		<div style="max-width: 1000px; width: 100%; text-align: center;">
-			<img id="lightbox-img" src="" alt="Uvećan prikaz" style="max-width: 100%; max-height: 82vh; border-radius: 6px; border: 2px solid #ffffff;" />
-			<p id="lightbox-caption" style="color: #ffffff; margin: 0.7rem 0; font-size: 0.95rem;"></p>
-			<button id="close-lightbox-btn" type="button" style="background: #ff0404; color: #ffffff; font-weight: bold; border: none; padding: 0.55rem 1.2rem; border-radius: 4px; cursor: pointer;">✕ Zatvori</button>
-		</div>
-	</div>
-
 	<script is:inline>
-		// Lightbox uvećanje slika
-		var lightbox = document.getElementById('img-lightbox');
-		var lbImg = document.getElementById('lightbox-img');
-		var lbCap = document.getElementById('lightbox-caption');
-
-		document.querySelectorAll('.zoomable-img').forEach(function(img) {
-			img.onclick = function() {
-				lbImg.src = img.src;
-				var fig = img.closest('.photo-card');
-				var cap = fig ? fig.querySelector('figcaption') : null;
-				lbCap.textContent = cap ? cap.textContent : img.alt;
-				lightbox.style.display = 'flex';
-			};
-		});
-
-		document.getElementById('close-lightbox-btn').onclick = function() {
-			lightbox.style.display = 'none';
-		};
-		lightbox.onclick = function(e) {
-			if (e.target === lightbox) {
-				lightbox.style.display = 'none';
-			}
-		};
-
 		// Ažuriranje procenta restauracije (0% - 100%)
 		function updateRestorationProgress() {
 			var checks = document.querySelectorAll('.step-check');
