@@ -1,87 +1,85 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const slikeGalerije = [
+const slike = [
 	{
 		naslov: 'Dolazak #1',
 		src: '/slike/restauracija/auto-1/dolazak-1.webp',
 		alt: 'Dolazak vozila - slika 1',
-		uputstvo: 'Na slici je zabeleženo početno stanje vozila po dolasku u radionicu. Urađena je vizuelna defektaža spoljašnjosti i spojeva pre početka radova.'
+		opis: 'Na slici je prikazano početno stanje vozila po dolasku u radionicu. Zabeležen je zatečeni izgled karoserije pre početka radova.'
 	},
 	{
 		naslov: 'Dolazak #2',
 		src: '/slike/restauracija/auto-1/dolazak-2.webp',
 		alt: 'Dolazak vozila - slika 2',
-		uputstvo: 'Prikazan je drugi ugao vozila u zatečenom stanju radi evidencije površinskih oštećenja. Snimak služi kao polazna tačka za upoređivanje nakon limarske obrade.'
+		opis: 'Prikazan je drugi ugao vozila u zatečenom stanju radi pregleda ivica i spojeva. Snimak služi za poređenje pre i posle intervencija.'
 	},
 	{
 		naslov: 'Dolazak #3',
 		src: '/slike/restauracija/auto-1/dolazak-3.webp',
 		alt: 'Dolazak vozila - slika 3',
-		uputstvo: 'Slika prikazuje kritične ivice i zazore karoserije pre rasklapanja. Označena su mesta za detaljniju proveru korozije i pripremu podloge.'
+		opis: 'Slika prikazuje stanje površina pre rasklapanja i obrade. Označena su mesta za dalju proveru limarije i podloge.'
 	},
 	{
 		naslov: 'Dolazak #4',
 		src: '/slike/IMG_20220730_083350489.webp',
 		alt: 'Dolazak vozila - IMG_20220730_083350489',
-		uputstvo: 'Fotografija prikazuje zatečeni izgled vozila i stanje površinskog sloja pre obrade. Zabeležene su nepravilnosti koje treba rešiti pre nanošenja zaštite.'
+		opis: 'Na fotografiji se vidi zatečeno stanje karoserije i spojeva po prijemu. Urađena je početna procena predstojećih radova.'
 	},
 	{
 		naslov: 'Dolazak #5',
 		src: '/slike/IMG_20220730_083401341.webp',
 		alt: 'Dolazak vozila - IMG_20220730_083401341',
-		uputstvo: 'Na snimku se vidi stanje delova karoserije i spojeva pre čišćenja. Urađena je procena obima posla za pripremu i zaštitu površine.'
+		opis: 'Prikazan je dodatni pogled na karoseriju pre čišćenja i pripreme. Snimak pomaže da se isprati tok obnove od samog početka.'
 	},
 	{
 		naslov: 'Dolazak #6',
 		src: '/slike/IMG_20220730_083408819.webp',
 		alt: 'Dolazak vozila - IMG_20220730_083408819',
-		uputstvo: 'Prikazan je dodatni pogled na karoseriju pre početka intervencija. Slika pomaže da se tačno isprate svi koraci od pripreme do završnog sklapanja.'
+		opis: 'Slika beleži zatečeni izgled površine pre daljih zahvata. Sledeći koraci su priprema, zaštita i obnova prema planu radova.'
 	},
 	{
 		naslov: 'Dolazak #7',
 		src: '/slike/IMG_20220730_083413123.webp',
 		alt: 'Dolazak vozila - IMG_20220730_083413123',
-		uputstvo: 'Na ovoj slici je zabeležen završni kadar početnog stanja pre radova. Sledeći koraci su čišćenje, limarska sanacija i nanošenje odgovarajućih podloga.'
+		opis: 'Na ovoj slici je prikazan završni kadar početnog stanja pre radova. Služi kao referentna fotografija za nastavak restauracije.'
 	}
 ];
 ---
 
 <Layout title="Galerija restauracije — AutoMotoLink">
 	<div style="margin-bottom: 1.75rem;">
-		<span style="display: inline-block; background: #e0e7ff; color: #0660f0; font-size: 0.78rem; font-weight: bold; padding: 0.22rem 0.55rem; border-radius: 4px; margin-bottom: 0.5rem;">GALERIJA RESTAURACIJE • UPUTSTVA PO SLIKAMA</span>
-		<h1 style="font-size: 2.1rem; color: #0f172a; margin: 0 0 0.45rem 0;">📸 Galerija restauracije — Vozilo #1</h1>
+		<h1 style="font-size: 2.1rem; color: #0660f0; margin: 0 0 0.45rem 0;">📸 Galerija restauracije</h1>
 		<p style="color: #334155; font-size: 0.96rem; line-height: 1.55; margin: 0;">
-			Svaka fotografija ima kratko uputstvo od jedne do dve rečenice šta je urađeno i šta se nalazi na slici.
+			Ispod svake slike nalazi se kratko uputstvo od jedne do dve rečenice šta je urađeno i šta se nalazi na slici.
 		</p>
 	</div>
 
 	<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-		{slikeGalerije.map((slika) => (
-			<article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;">
+		{slike.map((item) => (
+			<article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;">
 				<div style="width: 100%; aspect-ratio: 4 / 3; background: #e2e8f0; overflow: hidden;">
 					<img
-						src={slika.src}
-						alt={slika.alt}
+						src={item.src}
+						alt={item.alt}
 						loading="lazy"
 						decoding="async"
 						style="width: 100%; height: 100%; object-fit: cover; display: block;"
 						onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
 					/>
 					<div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 0.6rem; font-size: 0.78rem; color: #64748b;">
-						Nema fajla:<br>{slika.src}
+						Proveri putanju slike:<br>{item.src}
 					</div>
 				</div>
 				<div style="padding: 1rem;">
-					<h2 style="color: #0660f0; margin: 0 0 0.4rem 0; font-size: 1.05rem;">{slika.naslov}</h2>
-					<p style="color: #334155; font-size: 0.9rem; line-height: 1.55; margin: 0;">{slika.uputstvo}</p>
+					<h2 style="color: #0660f0; margin: 0 0 0.4rem 0; font-size: 1.05rem;">{item.naslov}</h2>
+					<p style="color: #334155; font-size: 0.9rem; line-height: 1.55; margin: 0;">{item.opis}</p>
 				</div>
 			</article>
 		))}
 	</section>
 
-	<div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
-		<a href="/restauracija" style="display: inline-block; background: #0660f0; color: #ffffff; text-decoration: none; font-weight: bold; padding: 0.65rem 1.2rem; border-radius: 6px;">← Nazad na Restauraciju</a>
-		<a href="/" style="display: inline-block; background: #ffffff; color: #0660f0; border: 1px solid #0660f0; text-decoration: none; font-weight: bold; padding: 0.65rem 1.2rem; border-radius: 6px;">🏠 Početna strana</a>
-	</div>
+	<a href="/restauracija" style="display: inline-block; background: #0660f0; color: #ffffff; text-decoration: none; font-weight: bold; padding: 0.65rem 1.2rem; border-radius: 6px;">
+		← Nazad na Restauraciju
+	</a>
 </Layout>
